@@ -12,6 +12,183 @@ export const blogAuthor = 'FPCA Technologies';
 export const blogPosts = [
   // ---------------------------------------------------------------------------------------------
   {
+    slug: 'drones-in-mining',
+    title: 'Drones in mining: surveys, stockpiles, blasting and the move to drone docks',
+    seoTitle: 'Drones in Mining: Surveys, Stockpiles, Blasting and Drone Docks',
+    description:
+      'What drones do at open-pit (opencast) mines, how accurate drone surveys are, what India’s rules require, and how drone docks fly on a schedule without a pilot on site.',
+    topic: 'Drones in mining',
+    datePublished: '2026-12-07',
+    dateModified: '2026-12-07',
+    readingMinutes: 10,
+    // Call to action in the summary box and at the end: this article leads to the drone docking form.
+    cta: {
+      question: 'Need a drone dock for your mine?',
+      text: 'Tell us about your site, your drones and what you need to survey or inspect, and we will reply with next steps.',
+      href: '/drone-docking-systems#docking-enquiry',
+    },
+    hero: {
+      src: '/blog/drones-in-mining/hero.webp',
+      og: '/blog/drones-in-mining/og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Illustration of an open-pit mine in cross-section: a drone dock on the pit edge, a drone flying a dashed route over the pit with its camera on a blasted muck pile, survey markers on the benches, a crack in a highwall above a haul truck, and a coal stockpile on the far side.',
+      caption: 'What drones do at an open-pit mine. Illustration by FPCA Technologies.',
+    },
+    summary: [
+      'Drones now do many routine jobs at open-pit mines: mapping the pit and dumps, measuring stockpiles, and checking blasts, highwalls and haul roads.',
+      'In two published quarry studies, drone stockpile volumes came within 1.1% and 2.6% of the reference measurements, inside the ±3% tolerance both studies used.[^isprs][^frontiers]',
+      'In India, mining leases with an annual excavation plan of 1 million tonnes or more, or an area of 50 hectares or more, must submit drone survey images every year.[^mcdr][^ibmsop]',
+      'A drone dock keeps a drone on site that recharges itself and flies on a schedule, overseen by a remote pilot. A DJI white paper on two Australian mines cites about 150–200 missions a month from a single dock.[^dronedj]',
+      'Docks still face real limits at mines: dust, heat, power and data links at remote sites,[^dronexl][^gruyere] and approval to fly beyond the pilot’s line of sight, for which India plans a certification framework by the end of 2026.[^bvlos]',
+    ],
+    body: [
+      { type: 'p', text: 'An open-pit mine changes shape every day. Benches advance, dumps grow, stockpiles rise and fall, and every blast breaks up a new block of rock. Much of that measuring has traditionally been done by surveyors on foot with GNSS receivers or total stations, often close to highwalls and moving machines.' },
+      { type: 'p', text: 'Drones have changed much of that work. This guide explains what drones do at open-pit (opencast) mines, how accurate they are, what Indian rules require, and why some mines are moving from hand-flown drones to drone docks that fly on their own schedule.' },
+
+      { type: 'h2', id: 'uses', text: 'What drones do at an open-pit mine' },
+      {
+        type: 'ul',
+        items: [
+          '**Surveys and 3D models.** A drone flies a grid over the pit and takes overlapping photos, which software turns into a 3D surface and a map called an orthomosaic. Mines use them for routine and end-of-month surveys of the pit, benches and dumps.[^gruyere]',
+          '**Stockpiles and dumps.** The 3D surface gives the volume of coal, ore or waste in a pile. In 2021, CMPDI, Coal India’s mine planning and design institute, said its new drones would use LiDAR to measure excavation, overburden dumps and coal stocks.[^psuwatch]',
+          '**Blasting.** University of Toronto researchers used drones at four open-pit mines and quarries before, during and after blasts: mapping pit walls and blasthole patterns, filming blasts with a high-speed camera, and measuring fragmentation and the shape of the muck pile. At one mine, mapping walls by drone was more than ten times faster than mapping them by hand.[^bamford] In Odisha, Vedanta Aluminium has used an AI-equipped drone from Skylark Drones to clear and watch the 500-metre danger zone around blasts at its Jamkhani coal mine.[^vedanta]',
+          '**Inspections.** Highwalls, haul roads and drains can be checked from the air without sending people close to them. At the Gruyere gold mine in Western Australia, a docked drone inspects roads, culverts and drainage after heavy rain.[^gruyere]',
+          '**Environment and fires.** Eastern Coalfields, a Coal India subsidiary, has used drone mapping to assess green cover and land reclamation in its Sonepur-Bazari mining area in West Bengal.[^ecl] CMPDI also said a second drone would carry thermal sensors to detect underground coal mine fires.[^psuwatch]',
+        ],
+      },
+
+      { type: 'h2', id: 'accuracy', text: 'How accurate are drone surveys?' },
+      { type: 'p', text: 'Accurate enough for stockpile and progress measurement, if the survey is done properly. Two published studies compared drone volumes with ground methods at quarries:' },
+      {
+        type: 'table',
+        caption: 'Drone and ground measurements of the same stockpile',
+        head: ['Study', 'Site', 'Ground method', 'Result'],
+        rows: [
+          ['Raeva and others, 2016[^isprs]', 'Clay quarry, Bulgaria', 'GNSS survey (RTK)', 'Drone volume 1.1% higher: 12,749 m³ against 12,606 m³'],
+          ['Matsimbe and others, 2022[^frontiers]', 'Quarry, Malawi', 'Steel tape, with heights from DGPS', 'Drone 2.6% from the reference volume; tape 1.3%'],
+        ],
+        note: 'Both studies treated ±3% as the acceptable error. In the Bulgarian study, the drone mapped the whole quarry in under 30 minutes, while GNSS measurements of the quarry took more than five hours.[^isprs]',
+      },
+      { type: 'p', text: 'Accuracy depends on ground control points (surveyed markers that fix the model in place), camera resolution and photo overlap. The Indian Bureau of Mines sets minimums for all three for lease surveys, as described below.[^ibmsop]' },
+
+      { type: 'h2', id: 'india-rules', text: 'What Indian rules require' },
+      { type: 'p', text: 'Two sets of rules matter: mining rules on when a drone survey is needed, and aviation rules on how drones may fly. This is a summary, not legal advice: check the current rules for your site.' },
+      {
+        type: 'ul',
+        items: [
+          '**A yearly drone survey for larger leases.** Under the Mineral Conservation and Development (Amendment) Rules, 2021, notified on 3 November 2021, mine plans must be prepared using a combination of DGPS, total station or drone survey, as the Indian Bureau of Mines specifies. Lessees with an annual excavation plan of 1 million tonnes or more, or a lease of 50 hectares or more, must submit drone images every year; others submit high-resolution satellite images.[^mcdr]',
+          '**How the survey is done.** The Indian Bureau of Mines’ procedure (March 2023) asks for a survey of the whole lease and 100 metres around it every April or May, with the terrain model and orthomosaic submitted by 1 July. It calls for a camera of at least 20 megapixels, ground resolution finer than 5 cm, at least 80% forward and 70% side overlap, and at least five ground control points per square kilometre (four for leases under one square kilometre), three of them permanent, each with an error of less than 5 cm.[^ibmsop]',
+          '**Flying rules.** Flying is governed by the Drone Rules, 2021, amended in 2022 and 2023. Drones are registered with a unique identification number, and remote pilots hold a Remote Pilot Certificate issued by the DGCA. By February 2026, 38,575 drones had been registered and 39,890 certificates issued.[^pibdrone] Nearly 90% of Indian airspace has been declared a green zone for flights up to 400 feet,[^pibdrone] where no flight permission is needed;[^bs2021] flying in a yellow or red zone needs permission first.[^ibmsop]',
+          '**Beyond line of sight.** When a dock is operated from a remote control room, its flights are generally beyond the remote pilot’s visual line of sight (BVLOS), which needs special approval: the Gruyere dock in Australia flies under its supplier’s BVLOS approval for the region.[^gruyere] In August 2026, India’s civil aviation minister told a drone industry round table in Andhra Pradesh that the government plans a refined certification framework, enabling BVLOS certification, by the end of 2026.[^bvlos]',
+        ],
+      },
+
+      { type: 'h2', id: 'docks', text: 'From hand-flown drones to drone docks' },
+      { type: 'p', text: 'Many mines start with survey teams flying drones by hand.[^gruyere] A drone dock, also called a drone-in-a-box, changes the routine. The drone lives in a weatherproof box on site.[^heliguy] It takes off on a schedule or on request, flies a pre-planned route, lands back in the box and recharges.[^djispecs][^dronedj] A remote pilot oversees the flights from a control room,[^calidus] and the images can upload automatically to be processed into 3D maps.[^quellaveco]' },
+      {
+        type: 'figure',
+        src: '/blog/drones-in-mining/dock-cycle.webp',
+        width: 1600,
+        height: 760,
+        alt: 'Diagram of a drone dock’s cycle in four steps: the dock opens and the drone takes off on a schedule, flies a planned survey route, lands and charges in the closed dock, and its data is processed into maps, 3D models and volumes.',
+        caption: 'One flight cycle of a drone dock. Illustration by FPCA Technologies.',
+      },
+      { type: 'p', text: 'Docks are already flying at mines in several countries:' },
+      {
+        type: 'ul',
+        items: [
+          '**Gudai-Darri and Paddington, Australia.** DJI’s white paper on Rio Tinto’s Gudai-Darri iron ore mine and Norton Gold Fields’ Paddington operation cites about 150–200 missions a month from a single dock, a post-blast survey cut from 1.2 hours to 30 minutes, and up to 94% less data-processing time from marking ground control points automatically.[^dronedj][^dronexl]',
+          '**Gruyere, Australia.** At this open-pit gold mine, a docked drone with its own satellite internet link runs pit and run-of-mine (ROM) pad surveys, pit wall mapping and post-blast surveys, with flights scheduled several times a week and pit images taken twice a day, according to its supplier, RocketDNA.[^gruyere]',
+          '**Blue Bar pit, Australia.** In 2024, Calidus Resources agreed a three-year contract for a docked drone that provides daily surveys and stockpile volume reports.[^calidus]',
+          '**Quellaveco, Peru.** Anglo American’s Quellaveco mine uses a DJI Dock 2 with FlytBase software for scheduled inspections of key infrastructure without pilots on site, according to FlytBase.[^quellaveco]',
+          '**India.** Indian mines already use drones for surveys and monitoring. In 2023, Coal India gave drone company Aereo a three-year, $1 million contract to map and survey seven opencast mines of its NCL and SECL subsidiaries, using survey-grade drones and drone pilots.[^aereo] The same year, MCL started a pilot project with a drone, a ground control station and a web portal, VIHANGAM, that streams live video from its Bhubaneswari and Lingraj opencast mines in Odisha,[^mcl] and IIT Roorkee researchers were developing a drone to measure coal and overburden stocks in SECL’s opencast mines.[^iitr] In our searches of news and company reports, we found no public report of a drone dock in regular use at an Indian mine as of December 2026; the projects we found use drones flown by pilots.',
+        ],
+      },
+      {
+        type: 'table',
+        caption: 'Hand-flown drone or drone dock?',
+        head: ['', 'Hand-flown drone', 'Drone dock'],
+        rows: [
+          ['Who flies it', 'A pilot at the mine', 'The dock, on a schedule or on request, overseen by a remote pilot'],
+          ['How often', 'When a pilot and the weather allow', 'As often as needed: about 150–200 missions a month from one dock, according to DJI[^dronedj]'],
+          ['What it needs', 'A trained pilot on site', 'A hard-standing area, power, a data link and approval to fly beyond line of sight[^gruyere]'],
+          ['Best for', 'Occasional surveys and small sites', 'Frequent, repeated flights at large or remote sites'],
+        ],
+      },
+
+      { type: 'h2', id: 'limits', text: 'What docks still struggle with' },
+      {
+        type: 'ul',
+        items: [
+          '**Dust, heat and wind.** Mines are hard on equipment. DJI rates its original dock for −35 to 50 °C with IP55 protection,[^djispecs] which keeps out most dust but not all of it,[^heliguy] and rates it to land in winds of up to 12 metres per second.[^djispecs] At Gudai-Darri, the dock in DJI’s white paper worked through heat of up to 50 °C, red dust and cyclone-prone weather.[^dronexl]',
+          '**Power and data links.** A dock needs mains power, which for DJI’s original dock means 100–240 volts and up to 1,500 watts,[^djispecs] and a reliable data link. The Gruyere dock has its own satellite internet connection.[^gruyere]',
+          '**Approvals.** Flying without a pilot on site needs approval to fly beyond line of sight. RocketDNA says a new site arranging its own approvals in Australia can take one to two years.[^gruyere] In India, the framework for BVLOS certification is still being set up.[^bvlos]',
+          '**Drones that fit the dock.** Off-the-shelf docks are built for particular drones: DJI’s Dock 3, for example, houses its Matrice 4D series.[^djidock3] A mine that needs a different drone, sensor, power supply or mounting may need a custom dock.',
+          '**Data people trust.** The value is in the results, not the flights. Someone has to check the models and volumes, and the results have to feed mine planning and reporting.',
+        ],
+      },
+
+      { type: 'h2', id: 'start', text: 'How to get started' },
+      {
+        type: 'ol',
+        items: [
+          '**Start with the questions you need answered.** Month-end stockpile volumes, the yearly lease survey, blast results or slope checks: each sets how often and how accurately you need to fly.',
+          '**Get the survey basics right.** Use enough ground control points and photo overlap. The Indian Bureau of Mines’ procedure is a good minimum even where it does not apply.[^ibmsop]',
+          '**Check airspace and permissions.** Look up your site on the DGCA’s airspace map on the Digital Sky platform, and get permission before flying in a yellow or red zone.[^pibdrone][^ibmsop]',
+          '**Compare with ground surveys at first.** Run drone and ground surveys side by side until you trust the numbers, as the studies above did.[^isprs][^frontiers]',
+          '**Consider a dock once flights become routine.** If the same routes are flown every week, a dock can take over the repetition. Check power, data links, dust, heat and approvals at your site first.',
+        ],
+      },
+
+      { type: 'h2', id: 'fpca', text: 'Where FPCA fits' },
+      {
+        type: 'callout',
+        tone: 'fpca',
+        title: 'Our approach, and its limits',
+        paragraphs: [
+          'FPCA Technologies designs, builds, tests and deploys custom drone docking ports for customers whose drone, site or mission does not suit an off-the-shelf dock. Each project starts from the customer’s aircraft, mission and site, and can cover the docking station, power and charging, guidance and controls, and integration with the customer’s drone.',
+          'These are custom engineering projects, not a standard product, and what is possible depends on the drone and the site. The same docking know-how is at the heart of our main system, in which a drone carries a power connector to an elevated, grid-connected docking port for heavy electric machines. That system is in prototype development.',
+          'To discuss a dock for your mine, [share your requirement](/drone-docking-systems#docking-enquiry) or see [our drone docking systems](/drone-docking-systems).',
+        ],
+      },
+      {
+        type: 'figure',
+        src: '/blog/drones-in-mining/fpca-docking-port.webp',
+        width: 1280,
+        height: 720,
+        alt: 'Frame from FPCA’s concept animation: a drone approaching a mast-mounted docking port with a landing cone, labelled autonomous approach with vision and markers.',
+        caption: 'Frame from FPCA’s concept animation of a custom docking port with autonomous approach and grid connection.',
+      },
+    ],
+    sources: {
+      isprs: { title: 'Raeva, Filipova and Filipova, Volume computation of a stockpile: a study case comparing GPS and UAV measurements in an open pit quarry', publisher: 'The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XLI-B1', date: '2016', url: 'https://isprs-archives.copernicus.org/articles/XLI-B1/999/2016/isprs-archives-XLI-B1-999-2016.pdf' },
+      frontiers: { title: 'Matsimbe and others, Comparative utilization of drone technology vs. traditional methods in open pit stockpile volumetric computation: a case of Njuli quarry, Malawi', publisher: 'Frontiers in Built Environment, volume 8', date: '2022', url: 'https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2022.1037487/full' },
+      mcdr: { title: 'The Mineral Conservation and Development (Amendment) Rules, 2021 notified', publisher: 'Press Information Bureau, Ministry of Mines', date: '10 November 2021', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1770484' },
+      ibmsop: { title: 'SOP for drone survey and submission of digital aerial images of mining areas under rule 34A of MCDR, 2017', publisher: 'Indian Bureau of Mines', date: 'March 2023', url: 'https://ibm.gov.in/writereaddata/files/16793849516419617736804Modified_SOP_Ver2_14032023.pdf' },
+      dronedj: { title: 'New DJI guide reveals path to automated mining workflows', publisher: 'DroneDJ', date: '1 December 2025', url: 'https://dronedj.com/2025/12/01/dji-dock-drone-mining-guide/' },
+      bvlos: { title: 'India plans BVLOS drone certification framework by end of 2026', publisher: 'Unmanned Airspace', date: '19 August 2026', url: 'https://www.unmannedairspace.info/uncategorized/india-plans-bvlos-drone-certification-framework-by-end-of-2026/' },
+      psuwatch: { title: 'Coal India to use drones for volumetric measurements', publisher: 'PSU Watch', date: '25 January 2021', url: 'https://psuwatch.com/amp/story/national-news/coal-india-to-use-drones-volumetric-measurements' },
+      bamford: { title: 'Bamford, Medinac and Esmaeili, Continuous monitoring and improvement of the blasting process in open pit mines using unmanned aerial vehicle techniques', publisher: 'Remote Sensing, volume 12, article 2801', date: '29 August 2020', url: 'https://doi.org/10.3390/rs12172801' },
+      gruyere: { title: 'How Gruyere mine handled growing survey demand and eased surveyor pressure with autonomous drones', publisher: 'RocketDNA (supplier case study)', date: 'undated (accessed December 2026)', url: 'https://www.rocketdna.com/case-studies/how-gruyere-mine-handled-growing-survey-demand-and-eased-surveyor-pressure-with-autonomous-drones' },
+      ecl: { title: 'Coal India’s ECL deploys AI drones to monitor green cover in mining areas', publisher: 'Business Standard (PTI)', date: '7 January 2026', url: 'https://www.business-standard.com/industry/news/coal-india-ecl-deploys-ai-drones-assess-green-cover-126010700609_1.html' },
+      pibdrone: { title: 'India’s drone ecosystem: from policy to public service transformation', publisher: 'Press Information Bureau (Research Unit)', date: '17 February 2026', url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026217793801.pdf' },
+      bs2021: { title: 'Cleared for take-off: new rules kick in for operating drones in India', publisher: 'Business Standard', date: '26 August 2021', url: 'https://www.business-standard.com/article/economy-policy/cleared-for-take-off-new-rules-kick-in-for-operating-drones-in-india-121082601325_1.html' },
+      calidus: { title: 'RocketDNA revolutionizes mining with autonomous drone solution', publisher: 'DroneXL', date: '27 March 2024', url: 'https://dronexl.co/2024/03/27/rocketdna-mining-drone-box-solution' },
+      dronexl: { title: 'DJI releases mining automation white paper with Australian case studies showing 60% efficiency gains', publisher: 'DroneXL', date: '18 November 2025', url: 'https://dronexl.co/2025/11/18/dji-releases-mining-automation-white-paper' },
+      quellaveco: { title: 'Anglo American deploys drone-in-a-box solution at Quellaveco mine powered by FlytBase', publisher: 'FlytBase', date: '7 May 2025', url: 'https://flytbase.com/blog/anglo-american-deploys-drone-in-a-box-solution-at-quellaveco' },
+      mcl: { title: 'Coal India arm MCL introduces drone technology in coal mines', publisher: 'Outlook Business (PTI)', date: '3 February 2023', url: 'https://www.outlookbusiness.com/news/coal-india-arm-mcl-introduces-drone-technology-in-coal-mines-news-259220' },
+      iitr: { title: 'IIT Roorkee robotics researchers working on possible deployment of drones in SECL coal mines', publisher: 'Press Information Bureau, Ministry of Coal', date: '8 December 2023', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1984055' },
+      djispecs: { title: 'DJI Dock specifications', publisher: 'DJI Enterprise', date: 'accessed December 2026', url: 'https://enterprise.dji.com/dock/specs' },
+      heliguy: { title: 'How weatherproof is the DJI Dock?', publisher: 'Heliguy', date: '27 April 2023', url: 'https://www.heliguy.com/blogs/posts/how-weatherproof-is-the-dji-dock/' },
+      djidock3: { title: 'Top 9 features of DJI Dock 3', publisher: 'DJI Enterprise', date: '27 February 2025', url: 'https://enterprise-insights.dji.com/blog/top-features-of-dji-dock-3' },
+      vedanta: { title: 'Vedanta Aluminium deploys AI drones for mine safety alerts', publisher: 'Construction World', date: '13 February 2025', url: 'https://www.constructionworld.in/latest-construction-technology/vedanta-aluminium-deploys-ai-drones-for-mine-safety-alerts/69021' },
+      aereo: { title: 'Coal India to digitize 7 coal mines with Aereo’s drones', publisher: 'India CSR', date: '23 March 2023', url: 'https://indiacsr.in/coal-india-to-digitize-7-coal-mines-with-aereos-drones/' },
+    },
+  },
+
+  // ---------------------------------------------------------------------------------------------
+  {
     slug: 'open-pit-mining-power-options',
     title: 'Diesel, battery, trolley or cable: four ways to power open-pit mining machines',
     seoTitle: 'Diesel, Battery, Trolley or Cable: Powering Open-Pit Mining Machines',

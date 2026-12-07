@@ -1151,7 +1151,7 @@ function BlogIndexPage() {
             <Eyebrow>Blog</Eyebrow>
             <h1 className="max-w-3xl font-headline text-[44px] leading-[1.04] sm:text-6xl">Powering open-pit mining machines</h1>
             <p className="max-w-[62ch] text-lg leading-relaxed text-on-surface-variant md:text-xl">
-              Practical, sourced articles for mine owners, engineers and contractors on diesel costs, electric machines and the cables that feed them.
+              Practical, sourced articles for mine owners, engineers and contractors on diesel costs, electric machines, the cables that feed them and the drones that survey them.
             </p>
           </div>
         </section>
@@ -1170,6 +1170,13 @@ function BlogPostPage({ post }) {
   const citations = citationNumbers(post);
   const sources = [...citations.keys()].map((key) => ({ key, number: citations.get(key), ...post.sources[key] }));
   const otherPosts = blogPosts.filter((other) => other.slug !== post.slug);
+  // Articles can bring their own call to action (the drone article leads to the drone docking form).
+  const cta = {
+    question: 'Planning to electrify an open pit?',
+    text: 'Tell us about your machines, your site and your timeline, and we will reply with next steps.',
+    href: enquiryFormPath,
+    ...post.cta,
+  };
 
   usePageMetadata({
     title: `${post.seoTitle} | FPCA Technologies`,
@@ -1206,8 +1213,8 @@ function BlogPostPage({ post }) {
               </ul>
               {/* Most readers stop around this summary, long before the contact box at the end. */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/[0.07] pt-5">
-                <p className="text-[15px] font-semibold text-on-surface">Planning to electrify an open pit?</p>
-                <a className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary transition-colors hover:text-[#8FA8FF]" href={enquiryFormPath}>
+                <p className="text-[15px] font-semibold text-on-surface">{cta.question}</p>
+                <a className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary transition-colors hover:text-[#8FA8FF]" href={cta.href}>
                   Share Your Requirement
                   <ArrowRight size={16} />
                 </a>
@@ -1217,10 +1224,10 @@ function BlogPostPage({ post }) {
             {post.body.map((block, index) => <BlogBlock block={block} citations={citations} key={`${block.type}-${index}`} />)}
 
             <aside className="card mt-14 flex flex-col gap-5 p-6 md:p-8">
-              <h2 className="font-headline text-[30px] leading-[1.1] text-on-surface">Planning to electrify an open pit?</h2>
-              <p className="text-[16px] leading-relaxed text-on-surface-variant">Tell us about your machines, your site and your timeline, and we will reply with next steps.</p>
+              <h2 className="font-headline text-[30px] leading-[1.1] text-on-surface">{cta.question}</h2>
+              <p className="text-[16px] leading-relaxed text-on-surface-variant">{cta.text}</p>
               <div>
-                <a className="btn btn-primary" href={enquiryFormPath}>
+                <a className="btn btn-primary" href={cta.href}>
                   Share Your Requirement
                   <ArrowRight size={16} />
                 </a>
@@ -1234,7 +1241,7 @@ function BlogPostPage({ post }) {
                 {sources.map((source) => (
                   <li className="scroll-mt-28 pl-1" id={`source-${source.number}`} key={source.key}>
                     <a className="text-[#C9D0DC] underline decoration-white/20 underline-offset-4 hover:text-white" href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a>
-                    {`. ${source.publisher}, ${source.date}.`}
+                    {`${/[.?!]$/.test(source.title) ? '' : '.'} ${source.publisher}, ${source.date}.`}
                   </li>
                 ))}
               </ol>

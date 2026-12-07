@@ -137,7 +137,8 @@ function postMarkdown(post) {
   lines.push('', '## Sources');
   [...numbers.entries()].forEach(([key, number]) => {
     const source = post.sources[key];
-    lines.push(`${number}. ${source.title}. ${source.publisher}, ${source.date}. ${source.url}`);
+    // No extra full stop after a title that already ends in one (or in ? or !).
+    lines.push(`${number}. ${source.title}${/[.?!]$/.test(source.title) ? '' : '.'} ${source.publisher}, ${source.date}. ${source.url}`);
   });
   return lines.join('\n');
 }
