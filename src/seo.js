@@ -193,7 +193,7 @@ export const faqSchema = {
 
 export const blogIndexTitle = 'Blog: Open-Pit Mining Power and Electrification | FPCA Technologies';
 export const blogIndexDescription =
-  'Practical, sourced articles for mine owners and engineers on powering open-pit mining machines: diesel costs, electric shovels and excavators, trolley assist, batteries and trailing cables.';
+  'Practical, sourced articles for mine owners and engineers on powering open-pit (opencast) mining machines: diesel costs, electric shovels and excavators, trolley assist, batteries and trailing cables.';
 
 const breadcrumbSchema = (items) => ({
   '@context': 'https://schema.org',

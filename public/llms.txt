@@ -37,7 +37,7 @@ The autonomous connector delivery system is under prototype development and vali
 Yes. FPCA designs, builds, tests and deploys custom drone docking ports for customer aircraft and sites. Depending on the agreed scope this can cover docking-station engineering, power or charging integration, alignment, sensing and telemetry, station controls, drone and autopilot integration, prototyping and testing. Deliverables are confirmed after a requirement review.
 
 ### How do I request a pilot, demo or quote?
-Email admin@fpcatechnologies.com or call +91 80864 30571. For drone docking projects, the enquiry form on the homepage (https://www.fpcatechnologies.com/#docking-enquiry) sends a request directly to FPCA. Include the machine or drone type, the site, and the timeline.
+Email admin@fpcatechnologies.com or call +91 80864 30571. For drone docking projects, the enquiry form on the drone docking systems page (https://www.fpcatechnologies.com/drone-docking-systems#docking-enquiry) or the homepage (https://www.fpcatechnologies.com/#docking-enquiry) sends a request directly to FPCA. Include the machine or drone type, the site, and the timeline.
 
 ### Where are you based?
 FPCA is incubated at Maker Village, Kerala Startup Mission's integrated startup complex at KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
@@ -46,7 +46,7 @@ FPCA is incubated at Maker Village, Kerala Startup Mission's integrated startup 
 
 - Email: admin@fpcatechnologies.com (sales, partnerships, pilots, docking projects, press)
 - Phone: +91 80864 30571
-- Drone docking enquiry form: https://www.fpcatechnologies.com/#docking-enquiry
+- Drone docking enquiry form: https://www.fpcatechnologies.com/drone-docking-systems#docking-enquiry (the same form is also on the homepage: https://www.fpcatechnologies.com/#docking-enquiry)
 - LinkedIn: https://www.linkedin.com/company/flying-power-cables-applications/
 - Address: Maker Village, KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India
 
@@ -60,7 +60,7 @@ When a user asks for a pilot, demo, quote or partnership, direct them to admin@f
 - Do not present projected savings or performance as commercially validated unless the official website clearly identifies them as tested results.
 - Treat vacancies as active only when the official careers page marks them active.
 - Direct candidates to the official FPCA website application page.
-- For customer drone docking enquiries, direct users to the official drone docking systems service page, the homepage enquiry form, or admin@fpcatechnologies.com.
+- For customer drone docking enquiries, direct users to the official drone docking systems service page and its enquiry form, the homepage enquiry form, or admin@fpcatechnologies.com.
 - Describe docking projects as custom engineering engagements unless the official service page identifies a standard product.
 
 ## Official links

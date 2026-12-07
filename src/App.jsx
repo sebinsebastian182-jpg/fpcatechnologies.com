@@ -33,10 +33,12 @@ const dockingVideoPoster = '/drone-docking-port-poster.jpg';
 const heroVideoSrc = '/fpca-concept-animation.mp4';
 const heroVideoSrcSmall = '/fpca-concept-animation-360p.mp4';
 const heroVideoPoster = '/fpca-concept-animation-poster.jpg';
-// "Contact Us" and the drone-docking page's buttons lead to the enquiry form on the home page. They
-// used to open the visitor's email app, which does nothing on computers without one set up (seen in
-// Clarity as repeated dead clicks on Contact Us).
+// "Contact Us" and the blog's buttons lead to the enquiry form on the home page. They used to open
+// the visitor's email app, which does nothing on computers without one set up (seen in Clarity as
+// repeated dead clicks on Contact Us). The drone-docking page has its own copy of the form, and its
+// buttons jump to that.
 const enquiryFormPath = '/#docking-enquiry';
+const enquiryFormAnchor = '#docking-enquiry';
 
 const responsibilities = [
   'Develop software for autonomous UAV operations.',
@@ -306,7 +308,9 @@ function SiteFooter({ tagline = 'Developing autonomous connector delivery for gr
 // A looping concept animation (the docking-port animation unless other files are passed in). It
 // starts loading and playing as soon as the page opens (muted, looping); phones get the lighter
 // file. The hero version has no player bar, just a small pause/play button in the top-right corner,
-// where it covers nothing in the animation. Visitors who ask their device for reduced motion see a
+// where it covers nothing in the animation. Clicking the hero animation opens it full screen, with
+// the player bar shown only while it fills the screen (visitors clicked it expecting something to
+// happen: seen in Clarity as dead clicks). Visitors who ask their device for reduced motion see a
 // still frame instead.
 function DockingVideo({
   caption = 'Concept animation · custom docking port with autonomous approach and grid connection',
@@ -318,6 +322,7 @@ function DockingVideo({
 }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(true);
+  const [fullScreen, setFullScreen] = useState(false);
   const isHero = variant === 'hero';
 
   useEffect(() => {
@@ -342,6 +347,36 @@ function DockingVideo({
     };
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!isHero || !video) return undefined;
+    const onFullScreenChange = () => {
+      setFullScreen((document.fullscreenElement || document.webkitFullscreenElement) === video);
+    };
+    document.addEventListener('fullscreenchange', onFullScreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullScreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFullScreenChange);
+      document.removeEventListener('webkitfullscreenchange', onFullScreenChange);
+    };
+  }, [isHero]);
+
+  const openFullScreen = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    trackEvent('video_fullscreen');
+    const request = video.requestFullscreen || video.webkitRequestFullscreen;
+    if (request && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      const result = request.call(video);
+      if (result && typeof result.catch === 'function') {
+        result.catch(() => {});
+      }
+    } else if (typeof video.webkitEnterFullscreen === 'function') {
+      // iPhones have no full-screen mode for page elements, only their own video player.
+      video.webkitEnterFullscreen();
+    }
+  };
+
   const togglePlayback = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -361,7 +396,7 @@ function DockingVideo({
         <video
           autoPlay
           className="block h-full w-full object-cover"
-          controls={!isHero}
+          controls={!isHero || fullScreen}
           loop
           muted
           playsInline
@@ -373,6 +408,15 @@ function DockingVideo({
           <source src={src} type="video/mp4" />
           Your browser does not support embedded video.
         </video>
+        {isHero ? (
+          <button
+            aria-label="View the animation full screen"
+            className="absolute inset-0 h-full w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary"
+            onClick={openFullScreen}
+            title="View full screen"
+            type="button"
+          />
+        ) : null}
         {isHero ? (
           <button
             aria-label={playing ? 'Pause animation' : 'Play animation'}
@@ -607,7 +651,7 @@ function DroneDockingSystemsPage() {
 
   return (
     <>
-      <TopNav activePage="docking" ctaHref={enquiryFormPath} ctaLabel="Discuss a Project" />
+      <TopNav activePage="docking" ctaHref={enquiryFormAnchor} ctaLabel="Discuss a Project" />
 
       <main className="pt-[72px]">
         <section className="relative overflow-hidden px-5 pb-20 pt-20 sm:px-8 md:pt-28" style={{ background: 'radial-gradient(1000px 480px at 80% -10%, rgba(53,208,127,.12), transparent 60%), radial-gradient(900px 500px at 10% 20%, rgba(59,108,255,.16), transparent 60%)' }}>
@@ -619,9 +663,9 @@ function DroneDockingSystemsPage() {
                 We design, build, test and deploy custom drone docking ports tailored to your operating environment and project requirements.
               </p>
               <div className="pt-2">
-                <a className="btn btn-primary" href={enquiryFormPath}>
+                <a className="btn btn-primary" href={enquiryFormAnchor}>
                   Share Your Requirement
-                  <ArrowRight size={16} />
+                  <ArrowDown size={16} />
                 </a>
               </div>
             </div>
@@ -661,6 +705,20 @@ function DroneDockingSystemsPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* The enquiry form, on this page too, so visitors don't have to go to the home page for it. */}
+        <section className="border-t border-white/[0.06] bg-surface-container-low px-5 py-20 sm:px-8 md:py-28" id="docking-enquiry">
+          <div className="mx-auto flex max-w-content flex-wrap items-start gap-14">
+            <div className="flex min-w-0 flex-1 basis-[420px] flex-col gap-5">
+              <Eyebrow tone="tertiary">Custom Drone Docking Systems</Eyebrow>
+              <h2 className="font-headline text-4xl leading-[1.06] md:text-[52px]">Discuss a Project</h2>
+              <DirectContact />
+            </div>
+            <div className="min-w-0 flex-1 basis-[520px]">
+              <DockingInquiryForm />
+            </div>
           </div>
         </section>
       </main>
@@ -721,7 +779,11 @@ function CareersPage() {
               <p className="text-xl font-medium leading-snug">UAV robotics software, autonomous navigation, flight control integration, and field testing.</p>
               <div className="flex flex-col gap-3 border-t border-white/[0.07] pt-5">
                 <Eyebrow tone="muted">Open now</Eyebrow>
-                <p className="text-lg font-bold">UAV Robotics Software Intern</p>
+                {/* A link because visitors click the role name (seen in Clarity as dead clicks). */}
+                <a className="inline-flex items-center gap-2 self-start text-lg font-bold transition-colors hover:text-[#8FA8FF]" href="#openings">
+                  UAV Robotics Software Intern
+                  <ArrowDown className="shrink-0 text-primary" size={16} />
+                </a>
                 <div className="flex flex-wrap gap-x-5 gap-y-2">
                   <MetaChip Icon={ClockIcon}>3 months</MetaChip>
                   <MetaChip Icon={BuildingIcon}>On-site</MetaChip>
@@ -1142,6 +1204,14 @@ function BlogPostPage({ post }) {
               <ul className="flex list-disc flex-col gap-3 pl-5 text-[16px] leading-relaxed text-[#C9D0DC] marker:text-tertiary">
                 {post.summary.map((item) => <li key={item}><RichText citations={citations} text={item} /></li>)}
               </ul>
+              {/* Most readers stop around this summary, long before the contact box at the end. */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/[0.07] pt-5">
+                <p className="text-[15px] font-semibold text-on-surface">Planning to electrify an open pit?</p>
+                <a className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary transition-colors hover:text-[#8FA8FF]" href={enquiryFormPath}>
+                  Share Your Requirement
+                  <ArrowRight size={16} />
+                </a>
+              </div>
             </aside>
 
             {post.body.map((block, index) => <BlogBlock block={block} citations={citations} key={`${block.type}-${index}`} />)}
@@ -1261,8 +1331,8 @@ function App({ path }) {
                   <ArrowRight size={16} />
                 </a>
                 <a className="btn btn-ghost" href="#applications">See Applications</a>
-                {/* Phones only: most phone visitors leave before reaching the enquiry form further down. */}
-                <a className="btn btn-ghost md:hidden" href="#docking-enquiry">
+                {/* On phones and computers: most visitors leave before scrolling down to the enquiry form. */}
+                <a className="btn btn-ghost" href="#docking-enquiry">
                   Share Your Requirement
                   <ArrowDown size={16} />
                 </a>

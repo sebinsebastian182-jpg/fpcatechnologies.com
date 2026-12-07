@@ -16,7 +16,7 @@ export const blogPosts = [
     title: 'Diesel, battery, trolley or cable: four ways to power open-pit mining machines',
     seoTitle: 'Diesel, Battery, Trolley or Cable: Powering Open-Pit Mining Machines',
     description:
-      'A practical guide to the four ways of powering excavators, shovels, drills and haul trucks in open-pit mines, with real examples from India and around the world.',
+      'A practical guide to the four ways of powering excavators, shovels, drills and haul trucks in open-pit (opencast) mines, with real examples from India and around the world.',
     topic: 'Open-pit mining',
     datePublished: '2026-11-02',
     dateModified: '2026-11-02',
@@ -37,7 +37,7 @@ export const blogPosts = [
       'There is no single winner. Most mines will mix these options by machine type, ramp layout, and the price and source of their electricity.',
     ],
     body: [
-      { type: 'p', text: 'Walk around almost any open-pit mine and nearly everything that moves runs on diesel: haul trucks, most excavators, dozers, drills and water carts. That is starting to change. Volatile fuel prices, pressure to cut emissions and better electric machines are pushing miners to look at electricity.' },
+      { type: 'p', text: 'Walk around almost any open-pit (opencast) mine and nearly everything that moves runs on diesel: haul trucks, most excavators, dozers, drills and water carts. That is starting to change. Volatile fuel prices, pressure to cut emissions and better electric machines are pushing miners to look at electricity.' },
       { type: 'p', text: 'But "going electric" is not one decision. There are four ways to power open-pit machines, and each suits some machines and mine layouts far better than others. This guide explains each one with real examples from India and abroad, so you can judge what could work at your mine.' },
 
       { type: 'h2', id: 'why-now', text: 'Why this matters now' },
@@ -187,7 +187,7 @@ export const blogPosts = [
     title: 'The real cost of diesel in an open-pit mine, and what grid power could change',
     seoTitle: 'The Real Cost of Diesel in Open-Pit Mining, With a Worked Example',
     description:
-      'How much diesel big excavators and haul trucks burn, what it costs in India and abroad in 2026, and a step-by-step comparison with grid power that you can redo with your own numbers.',
+      'How much diesel big excavators and haul trucks burn in open-pit (opencast) mines, what it costs in India and abroad in 2026, and a step-by-step comparison with grid power that you can redo with your own numbers.',
     topic: 'Open-pit mining',
     datePublished: '2026-11-02',
     dateModified: '2026-11-02',
@@ -208,7 +208,7 @@ export const blogPosts = [
       'Your result depends on your tariff, working hours and how you handle cables. Use the formula below with your own numbers.',
     ],
     body: [
-      { type: 'p', text: 'Fuel is one of the biggest running costs in an open-pit mine. Knowing what it costs per hour of digging helps you judge whether electric machines would pay off.' },
+      { type: 'p', text: 'Fuel is one of the biggest running costs in an open-pit (opencast) mine. Knowing what it costs per hour of digging helps you judge whether electric machines would pay off.' },
       { type: 'p', text: 'This article works it out step by step for one large excavator, with a source or a stated assumption for every figure, and compares it with doing the same work on grid electricity. Change the inputs to match your mine.' },
 
       { type: 'h2', id: 'fuel-use', text: 'How much diesel do big machines burn?' },
@@ -379,7 +379,7 @@ export const blogPosts = [
     title: 'Trailing cables in open-pit mines: why they cost time and money, and how to manage them better',
     seoTitle: 'Trailing Cables in Open-Pit Mines: Risks, Rules and Best Practices',
     description:
-      'Why trailing cables on electric shovels, excavators and drills get damaged, what the safety rules require in India, the US and Western Australia, and 10 practices that cut damage and downtime.',
+      'Why trailing cables on electric shovels, excavators and drills in open-pit (opencast) mines get damaged, what the safety rules require in India, the US and Western Australia, and 10 practices that cut damage and downtime.',
     topic: 'Open-pit mining',
     datePublished: '2026-11-02',
     dateModified: '2026-11-02',
@@ -400,7 +400,10 @@ export const blogPosts = [
     ],
     body: [
       { type: 'p', text: 'Electric shovels and excavators are the most proven way to run big open-pit machines on electricity. Their weak point is the cable that feeds them. A damaged trailing cable stops one of the most productive machines in the pit, and a damaged live cable can kill.' },
-      { type: 'p', text: 'This guide explains how trailing cables are used, what goes wrong, what the rules require and which practices reduce damage and downtime, whatever equipment you run.' },
+      { type: 'p', text: 'This guide explains how trailing cables are used in open-pit (opencast) mines, what goes wrong, what the rules require and which practices reduce damage and downtime, whatever equipment you run.' },
+
+      { type: 'h2', id: 'what-is', text: 'What is a trailing cable?' },
+      { type: 'p', text: 'A trailing cable is the power cable of a mobile electric machine, such as an electric shovel, excavator or dragline.[^qld][^wa] It is made to move with the machine, so the machine can change position without being disconnected from its power supply.[^wa] Because it runs along the ground to the machine, it is exposed to falling rock, passing vehicles and rough handling.[^prysmian][^usbm]' },
 
       { type: 'h2', id: 'how-it-works', text: 'How a trailing cable feeds an open-pit machine' },
       { type: 'p', text: 'Power reaches the pit through a medium-voltage network and is fed from transportable substations, such as the 66/11 kV transportable substation at an open-cut coal mine in New South Wales described in a 2025 safety alert.[^nswalert] From there, a heavy, flexible trailing cable runs to the machine.' },

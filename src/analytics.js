@@ -33,8 +33,11 @@ const privateParams = ['analytics', 'name', 'phone', 'email', 'address', 'websit
 // Events panel of each recording.
 //   <form data-form="x">   x_started  the first time a visitor focuses one of its fields
 //   form submit result     x_sent / x_failed  (fired from the form component)
+//   video_fullscreen       a visitor opened the home-page animation full screen (fired from App.jsx)
 //   link clicks            matched by href below
 const linkEvents = [
+  // Any button or link that jumps to an enquiry form (Contact Us, Share Your Requirement, Discuss a Project).
+  { event: 'enquiry_click', test: (href) => /#docking-enquiry$/.test(href) },
   { event: 'docking_email_click', test: (href) => href.startsWith('mailto:') && /subject=Drone%20docking/i.test(href) },
   { event: 'email_click', test: (href) => href.startsWith('mailto:') },
   { event: 'phone_click', test: (href) => href.startsWith('tel:') },

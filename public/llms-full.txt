@@ -1,6 +1,6 @@
 # FPCA Technologies — full site text
 
-Source: https://www.fpcatechnologies.com/ · Last updated: 2026-11-02
+Source: https://www.fpcatechnologies.com/ · Last updated: 2026-12-07
 This file contains the complete visible text of every page on the website, in Markdown, for AI assistants and crawlers. See https://www.fpcatechnologies.com/llms.txt for a summary and usage notes.
 
 ---
@@ -13,9 +13,9 @@ The Kinetic Blueprint
 
 If there is power nearby, why do you need batteries? Making heavy electric machinery run on electricity 24/7.
 
-Calls to action: Explore Technology (#solution) · See Applications (#applications) · Contact Us (opens the enquiry form at #docking-enquiry) · on phones also Share Your Requirement (#docking-enquiry)
+Calls to action: Explore Technology (#solution) · See Applications (#applications) · Share Your Requirement (#docking-enquiry) · Contact Us (opens the enquiry form at #docking-enquiry)
 
-Hero video: FPCA's 60-second concept animation of the full system (grid supply, drone docking, cable connection, machine operation and port switching), playing silently on a loop with a pause button. Caption: Autonomous Connector Docking.
+Hero video: FPCA's 60-second concept animation of the full system (grid supply, drone docking, cable connection, machine operation and port switching), playing silently on a loop with a pause button; clicking it opens the animation full screen. Caption: Autonomous Connector Docking.
 
 ## The Battery Bottleneck
 Current industrial electrification faces a critical paradox: Heavy machinery requires immense power, yet massive batteries introduce "Charge Anxiety" and crippling weight.
@@ -113,7 +113,7 @@ URL: https://www.fpcatechnologies.com/drone-docking-systems (alias: /drone-docki
 ## Have a drone docking requirement?
 We design, build, test and deploy custom drone docking ports tailored to your operating environment and project requirements.
 
-Call to action: Share Your Requirement / Discuss a Project (opens the enquiry form on the homepage: https://www.fpcatechnologies.com/#docking-enquiry).
+Call to action: Share Your Requirement / Discuss a Project (jumps to the enquiry form further down this page: https://www.fpcatechnologies.com/drone-docking-systems#docking-enquiry).
 
 Concept animation: custom docking port with autonomous approach and grid connection (video).
 
@@ -133,6 +133,11 @@ Docking infrastructure can support operations where drones need a reliable home 
 - Industrial and infrastructure sites
 - Agriculture and remote field operations
 - Research, OEM and custom UAV programmes
+
+## Custom Drone Docking Systems: Discuss a Project
+Prefer email or phone? admin@fpcatechnologies.com (Copy button) · +91 80864 30571 (Copy button)
+
+Enquiry form "Send your requirement" — fields: Name, Phone number, Email, Address. Submitting sends the enquiry to FPCA and shows a reference number.
 
 Footer: Custom drone docking system development and autonomous connector delivery engineering from Kochi, Kerala. Links: Home, Docking Systems, Careers, admin@fpcatechnologies.com, LinkedIn.
 
