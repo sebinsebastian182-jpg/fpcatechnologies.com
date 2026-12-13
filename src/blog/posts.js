@@ -12,6 +12,442 @@ export const blogAuthor = 'FPCA Technologies';
 export const blogPosts = [
   // ---------------------------------------------------------------------------------------------
   {
+    slug: 'team-bride-glasses-with-names',
+    title: 'Team Bride and Bride to Be glasses with your names: ideas for Kerala weddings and bachelorette parties',
+    seoTitle: 'Team Bride Glasses with Names: Ideas, Sizes and Prices',
+    description:
+      'TEAM BRIDE, BRIDE TO BE and couple-name party glasses for bachelorette parties, haldi and receptions: text ideas that fit, bride squad sets and prices.',
+    topic: 'Party glasses',
+    datePublished: '2026-12-13',
+    dateModified: '2026-12-13',
+    readingMinutes: 5,
+    cta: {
+      question: 'Planning the bride squad’s glasses?',
+      text: 'Tell us the text, how many pairs and your date. We confirm the design and the shipping with you before we print, and dispatch within 2 days of confirming.',
+      href: '/party-spectacles#order',
+      button: 'Order Now',
+    },
+    hero: {
+      src: '/blog/team-bride-glasses-with-names/hero.webp',
+      og: '/blog/team-bride-glasses-with-names/og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Gold party glasses with the words TEAM BRIDE standing on top of the frame.',
+      caption: 'TEAM BRIDE, shown in gold. Picture of the 3D model by FPCA Technologies.',
+    },
+    summary: [
+      'Name glasses make the bride squad’s group photo your own: TEAM BRIDE for the friends, BRIDE TO BE for the bride, or the couple’s names with a heart.',
+      'On our frame, TEAM BRIDE and BRIDE TO BE fit with 16 mm letters, MR & MRS and two short names with 17 mm letters, and JUST MARRIED with 13 mm letters.',
+      'A pack is one design: 10 pairs of TEAM BRIDE cost ₹1,700 and one BRIDE TO BE pair ₹300, so 11 pairs come to ₹2,000 plus shipping.',
+      'We dispatch within 2 days of confirming your order. For large orders we confirm the date with you.',
+    ],
+    body: [
+      { type: 'p', text: 'Bride-to-be parties, haldi and mehendi nights, engagements and receptions all end in the same place: the group photo. A pair of glasses with TEAM BRIDE standing on top of the frame says whose squad it is in every picture, and it goes home as a keepsake.' },
+      { type: 'p', text: 'These parties keep growing in Kerala. Event sites now list Kochi hotels and resorts as venues for bachelorette and bride-to-be parties,[^redcarpet] and wedding-themed "fake wedding" parties, already a hit in north India, have arrived in Kerala too.[^manorama] This guide gives text ideas that fit our frame, shows how to plan the bride squad’s set, and covers prices and timing.' },
+
+      { type: 'h2', id: 'ideas', text: 'Text ideas that fit' },
+      { type: 'p', text: 'Our frame is 140 mm wide, sized for adults. At full size the letters are 17 mm tall and about 10 letters fit, counting a heart as one. Longer text still works with smaller letters. We measured these on our own design:' },
+      {
+        type: 'table',
+        caption: 'Wedding texts and the letter height they get',
+        head: ['Text on top', 'Letter height', 'Good for'],
+        rows: [
+          ['MR & MRS', '17 mm', 'The couple, at the reception'],
+          ['ANU ♥ DEV (two short names)', '17 mm', 'The couple, or every guest at their table'],
+          ['BRIDE TO BE', '16 mm', 'The bride, at the bachelorette party'],
+          ['TEAM BRIDE', '16 mm', 'The bride’s friends and sisters'],
+          ['BRIDE SQUAD', '15 mm', 'The bride’s friends'],
+          ['TEAM GROOM', '14 mm', 'The groom’s side'],
+          ['JUST MARRIED', '13 mm', 'The couple, after the wedding'],
+        ],
+        note: 'Letter heights from our design software, rounded to the nearest millimetre. With two names and a heart, each name sits over one lens, so names of three or four letters get the biggest letters.',
+      },
+      {
+        type: 'ul',
+        items: [
+          '**Give the bride her own pair.** BRIDE TO BE for her and TEAM BRIDE for everyone else, so she stands out in the photo.',
+          '**Use the couple’s names.** ANU ♥ DEV reads clearly in photos, and no other wedding will have the same glasses.',
+          '**Keep it short.** Two or three words read best; long phrases need small letters.',
+          '**Capital letters read best.** All our examples are in capitals.',
+        ],
+      },
+      {
+        type: 'figure',
+        src: '/shop/party-spectacles-names.webp',
+        width: 1200,
+        height: 768,
+        alt: 'Gold party glasses with the names ANU and DEV and a heart standing on top of the frame.',
+        caption: 'Two short names with a heart, ANU ♥ DEV, shown in gold.',
+      },
+
+      { type: 'h2', id: 'plan', text: 'Planning the bride squad’s set' },
+      { type: 'p', text: 'A pack is one design printed 5 or 10 times, and that is where the savings are. Mix packs and single pairs to build the set:' },
+      {
+        type: 'table',
+        caption: 'Example sets',
+        head: ['Group', 'What to order', 'Price'],
+        rows: [
+          ['Bride and 5 friends', 'Pack of 5 TEAM BRIDE + 1 pair BRIDE TO BE', '₹1,300 for 6 pairs'],
+          ['Bride and 10 friends', 'Pack of 10 TEAM BRIDE + 1 pair BRIDE TO BE', '₹2,000 for 11 pairs'],
+          ['Both sides', 'Pack of 10 TEAM BRIDE + pack of 10 TEAM GROOM + 1 pair BRIDE TO BE', '₹3,700 for 21 pairs'],
+          ['Every guest at the couple’s table', 'Pack of 10 with the couple’s names', '₹1,700 for 10 pairs'],
+        ],
+        note: 'Prices before shipping. Shipping is confirmed with you before you pay.',
+      },
+      { type: 'p', text: 'A different name on every pair, like each bridesmaid’s own name, costs ₹300 a pair, the same as a single pair.' },
+
+      { type: 'h2', id: 'events', text: 'Where they work best' },
+      {
+        type: 'ul',
+        items: [
+          '**Bride-to-be or bachelorette party.** The classic set: TEAM BRIDE for the friends, BRIDE TO BE for the bride.',
+          '**Haldi and mehendi.** A fun prop for the photos between the rituals.',
+          '**Engagement.** The couple’s names with a heart, for the two of them or the whole family.',
+          '**Reception photo booth.** A basket of MR & MRS or couple-name glasses next to the backdrop.',
+          '**Wedding-themed parties.** Split the friends into TEAM BRIDE and TEAM GROOM.',
+        ],
+      },
+
+      { type: 'h2', id: 'timing', text: 'When to order' },
+      { type: 'p', text: 'We dispatch within 2 days of confirming your order. Delivery after that depends on the courier and where you are, so order once your numbers are fixed and leave a few days of margin. For large orders we confirm the date with you: put your date in the "needed by" box of the [order form](/party-spectacles#order), or send it on WhatsApp to +91 80864 30571.' },
+
+      { type: 'h2', id: 'how', text: 'How they are made' },
+      { type: 'p', text: 'We design the front around your text in CAD, so the letters and the frame are one solid piece, and 3D print it in PETG, a tough, light plastic, in our Kochi workshop. The arms fold on printed bolt hinges with no metal parts. They are party props with no lenses, not sunglasses. More on sizes and the making in our [custom party spectacles guide](/blog/custom-party-spectacles).' },
+
+      { type: 'h2', id: 'faq', text: 'Questions' },
+      { type: 'h3', text: 'Can every bridesmaid have her own name?' },
+      { type: 'p', text: 'Yes. Each different name is ₹300 a pair. Packs (5 for ₹1,000, 10 for ₹1,700) are one design printed 5 or 10 times.' },
+      { type: 'h3', text: 'What colours can we have?' },
+      { type: 'p', text: 'Tell us the colour you would like, such as gold, white or red. We confirm what we have in stock before we print.' },
+      { type: 'h3', text: 'Can we order on WhatsApp?' },
+      { type: 'p', text: 'Yes. Message +91 80864 30571 with your text, the number of pairs and your delivery address.' },
+
+      {
+        type: 'callout',
+        tone: 'fpca',
+        title: 'Made in our Kochi workshop',
+        paragraphs: [
+          'FPCA Technologies is an engineering company in Kochi. We model every front around the customer’s text and print it on our own printer.',
+          'See all designs and prices on our [party glasses page](/party-spectacles), or compare other kinds in our [party glasses price guide](/blog/party-glasses-price-guide-india).',
+        ],
+      },
+    ],
+    sources: {
+      redcarpet: { title: 'Bachelorette party (hen party) venues in Kochi', publisher: 'Red Carpet Events', date: 'accessed December 2026', url: 'https://redcarpetevents.in/kochi/kadavanthra/bachelorette-party/cochin-palace' },
+      manorama: { title: 'Dancing without vows: Kerala joins the fake wedding craze', publisher: 'Onmanorama', date: '6 October 2025', url: 'https://www.onmanorama.com/travel/travel-news/2025/10/06/dancing-without-vows-kerala-joins-fake-wedding-craze.html' },
+    },
+  },
+
+  // ---------------------------------------------------------------------------------------------
+  {
+    slug: 'birthday-glasses-with-name',
+    title: 'Birthday glasses with your name: text ideas that fit, sizes and prices',
+    seoTitle: 'Birthday Glasses with Name: Text Ideas, Sizes and Prices',
+    description:
+      'Birthday party glasses with the name, age or HAPPY BDAY on top: text ideas that fit, real letter sizes, packs for guests and prices. Made in Kochi.',
+    topic: 'Party glasses',
+    datePublished: '2026-12-13',
+    dateModified: '2026-12-13',
+    readingMinutes: 4,
+    cta: {
+      question: 'Planning a birthday surprise?',
+      text: 'Tell us the name or message, how many pairs and the party date. We dispatch within 2 days of confirming your order.',
+      href: '/party-spectacles#order',
+      button: 'Order Now',
+    },
+    hero: {
+      src: '/blog/birthday-glasses-with-name/hero.webp',
+      og: '/blog/birthday-glasses-with-name/og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Gold party glasses with the words HAPPY BDAY standing on top of the frame.',
+      caption: 'HAPPY BDAY, shown in gold. Picture of the 3D model by FPCA Technologies.',
+    },
+    summary: [
+      'Birthday glasses with the name, the age or HAPPY BDAY standing on top put the birthday person at the centre of every photo.',
+      'Short texts get the biggest letters: BDAY GIRL, BDAY BOY, HAPPY 18 and a short name with an age, like ARUN 30, all fit at 17 mm; HAPPY BDAY uses 15 mm.',
+      'A popular set: one pair with the name for the birthday person (₹300) and a pack of HAPPY BDAY for the guests (5 for ₹1,000 or 10 for ₹1,700).',
+      'We dispatch within 2 days of confirming. For a surprise party, order as soon as the date is set.',
+    ],
+    body: [
+      { type: 'p', text: 'Party hats get forgotten. Glasses with the birthday person’s name on top get worn all evening, end up in every photo and go home as a souvenir. This guide gives text ideas that fit our frame, with real letter sizes, and shows how to plan pairs for the birthday person and the guests.' },
+
+      { type: 'h2', id: 'ideas', text: 'Text ideas, with letter sizes' },
+      { type: 'p', text: 'Our frame is 140 mm wide, sized for adults. About 10 letters fit at the full 17 mm height, and longer text gets smaller letters so it still fits. We measured these on our own design:' },
+      {
+        type: 'table',
+        caption: 'Birthday texts and the letter height they get',
+        head: ['Text on top', 'Letter height', 'Idea'],
+        rows: [
+          ['BDAY GIRL', '17 mm', 'For her'],
+          ['BDAY BOY', '17 mm', 'For him'],
+          ['ARUN 30 (a name and the age)', '17 mm', 'The birthday person’s own pair'],
+          ['HAPPY 18', '17 mm', 'Milestone birthdays'],
+          ['HAPPY 50TH', '16 mm', 'Milestone birthdays'],
+          ['PARTY TIME', '16 mm', 'The guests'],
+          ['HAPPY BDAY', '15 mm', 'The guests'],
+        ],
+        note: 'Letter heights from our design software, rounded to the nearest millimetre. Longer names with an age use smaller letters.',
+      },
+      {
+        type: 'ul',
+        items: [
+          '**Give the birthday person a different pair.** Their name and age on one pair, HAPPY BDAY on the guests’ pairs.',
+          '**Milestones read well as numbers.** HAPPY 18, HAPPY 50TH or a name with the age.',
+          '**Keep it short.** Two words, or a name and a number, read best in photos.',
+          '**Ask about symbols.** A heart works well; ask us about others.',
+        ],
+      },
+
+      { type: 'h2', id: 'plan', text: 'Planning pairs for the party' },
+      {
+        type: 'table',
+        caption: 'Example sets',
+        head: ['Party', 'What to order', 'Price'],
+        rows: [
+          ['Small family party', '1 pair with the name + pack of 5 HAPPY BDAY', '₹1,300 for 6 pairs'],
+          ['Friends’ party', '1 pair with the name + pack of 10 HAPPY BDAY', '₹2,000 for 11 pairs'],
+          ['Big party', '1 pair with the name + 2 packs of 10 HAPPY BDAY', '₹3,700 for 21 pairs'],
+        ],
+        note: 'Prices before shipping. Shipping is confirmed with you before you pay.',
+      },
+      { type: 'p', text: 'Want every guest’s own name? That works too, at ₹300 a pair.' },
+      {
+        type: 'figure',
+        src: '/shop/party-spectacles-names.webp',
+        width: 1200,
+        height: 768,
+        alt: 'Gold party glasses with the names ANU and DEV and a heart standing on top of the frame.',
+        caption: 'Two names with a heart also work for birthdays of twins or best friends.',
+      },
+
+      { type: 'h2', id: 'when', text: 'When to order' },
+      { type: 'p', text: 'We dispatch within 2 days of confirming your order; delivery then depends on the courier and your location. For a surprise, order as soon as the date is set, and put the party date in the "needed by" box of the [order form](/party-spectacles#order), or send it on WhatsApp to +91 80864 30571.' },
+
+      { type: 'h2', id: 'details', text: 'Good to know' },
+      {
+        type: 'ul',
+        items: [
+          'They are party props with no lenses and give no eye or sun protection.',
+          'Adult size: the frame is 140 mm wide.',
+          '3D printed in PETG, a tough, light plastic. The arms fold on printed bolt hinges with no metal parts.',
+        ],
+      },
+
+      {
+        type: 'callout',
+        tone: 'fpca',
+        title: 'Made in our Kochi workshop',
+        paragraphs: [
+          'Every pair is designed around your text and printed in our Kochi workshop.',
+          'See all designs and prices on our [party glasses page](/party-spectacles). Planning a wedding too? See our [Team Bride glasses ideas](/blog/team-bride-glasses-with-names).',
+        ],
+      },
+    ],
+    sources: {},
+  },
+
+  // ---------------------------------------------------------------------------------------------
+  {
+    slug: 'christmas-new-year-party-glasses',
+    title: 'Christmas and New Year 2027 party glasses for office parties in Kochi',
+    seoTitle: 'Christmas and New Year 2027 Party Glasses for Office Teams',
+    description:
+      'Christmas and New Year 2027 party glasses for office parties: MERRY XMAS, HAPPY 2027 or your team name, team pack prices and when to order.',
+    topic: 'Party glasses',
+    datePublished: '2026-12-13',
+    dateModified: '2026-12-13',
+    readingMinutes: 4,
+    cta: {
+      question: 'Ordering for the team?',
+      text: 'Tell us the text, how many pairs and your party date. We dispatch within 2 days of confirming, and confirm the date with you for large orders.',
+      href: '/party-spectacles#order',
+      button: 'Order Now',
+    },
+    hero: {
+      src: '/blog/christmas-new-year-party-glasses/hero.webp',
+      og: '/blog/christmas-new-year-party-glasses/og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Two party glasses: a red pair reading MERRY XMAS with a small Christmas tree, and a silver pair reading HAPPY 2027.',
+      caption: 'MERRY XMAS with a tree in red, and HAPPY 2027 in silver. Pictures of the 3D models by FPCA Technologies.',
+    },
+    summary: [
+      'Matching glasses with MERRY XMAS, HAPPY 2027 or your team’s name give an office party one shared photo moment.',
+      'On our frame, XMAS 2026, NYE 2027 and HELLO 2027 fit with 17 mm letters, HAPPY 2027 with 16 mm, and MERRY XMAS with a Christmas tree with 13 mm.',
+      'Team prices, before shipping: ₹1,700 for 10 pairs, ₹4,400 for 25 and ₹8,500 for 50. Each pack is one design.',
+      'We dispatch within 2 days of confirming. For big teams we confirm the date with you, so send your party date early.',
+    ],
+    body: [
+      { type: 'p', text: 'Office Christmas and New Year parties are where the team photos happen, and HR guides suggest adding a photo booth to make the celebration memorable.[^keka] Matching glasses with the season’s message, or your team’s name, give everyone something to wear in those photos and take home.' },
+
+      { type: 'h2', id: 'ideas', text: 'Text ideas for the season' },
+      {
+        type: 'table',
+        caption: 'Season texts and the letter height they get',
+        head: ['Text on top', 'Letter height', 'When'],
+        rows: [
+          ['XMAS 2026', '17 mm', 'Christmas party'],
+          ['MERRY XMAS with a tree', '13 mm', 'Christmas party'],
+          ['SECRET SANTA', '13 mm', 'The gift exchange'],
+          ['NYE 2027', '17 mm', 'New Year’s Eve'],
+          ['HELLO 2027', '17 mm', 'New Year party'],
+          ['HAPPY 2027', '16 mm', 'New Year party'],
+          ['TEAM KOCHI (your team or company name)', '16 mm', 'Any team event, all year'],
+        ],
+        note: 'Letter heights from our design software, rounded to the nearest millimetre. A long team name uses smaller letters.',
+      },
+      {
+        type: 'figure',
+        src: '/shop/party-spectacles-kochi.webp',
+        width: 1200,
+        height: 768,
+        alt: 'Gold party glasses reading I, a heart and KOCHI on top of the frame.',
+        caption: 'A city or team name works all year. I ♥ KOCHI, shown in gold.',
+      },
+
+      { type: 'h2', id: 'prices', text: 'Prices for teams' },
+      { type: 'p', text: 'A pack is one design printed 5 or 10 times. Combine packs for your headcount:' },
+      {
+        type: 'table',
+        caption: 'Team prices',
+        head: ['Team size', 'What to order', 'Price', 'Per pair'],
+        rows: [
+          ['10', '1 pack of 10', '₹1,700', '₹170'],
+          ['15', '1 pack of 10 + 1 pack of 5', '₹2,700', '₹180'],
+          ['25', '2 packs of 10 + 1 pack of 5', '₹4,400', '₹176'],
+          ['50', '5 packs of 10', '₹8,500', '₹170'],
+          ['100', '10 packs of 10', '₹17,000', '₹170'],
+        ],
+        note: 'Prices before shipping. Shipping is confirmed with you before you pay.',
+      },
+      { type: 'p', text: 'Want two designs, like MERRY XMAS for Christmas and HAPPY 2027 for New Year? Order a pack of each.' },
+
+      { type: 'h2', id: 'use', text: 'Ways to use them at the party' },
+      {
+        type: 'ul',
+        items: [
+          '**At the welcome desk.** Hand each person a pair as they arrive, so they are in every photo from the start.',
+          '**At the photo booth.** Keep a basket of spare pairs next to the backdrop.',
+          '**Team colours.** One colour per team or department, if we have the colours in stock; ask us.',
+          '**Prizes and Secret Santa.** A pair with a colleague’s name makes a small, personal gift.',
+        ],
+      },
+
+      { type: 'h2', id: 'when', text: 'When to order' },
+      { type: 'p', text: 'We dispatch within 2 days of confirming your order, and delivery then depends on the courier and your location. For big teams we confirm the date with you before you pay, so send your party date early in the "needed by" box of the [order form](/party-spectacles#order), or on WhatsApp to +91 80864 30571.' },
+
+      {
+        type: 'callout',
+        tone: 'fpca',
+        title: 'From an engineering company in Kochi',
+        paragraphs: [
+          'FPCA Technologies designs and 3D prints parts in Kochi. Each front is modelled around your text, so your team name stands on the frame as one solid piece.',
+          'See all designs on our [party glasses page](/party-spectacles), or see [what other party glasses cost](/blog/party-glasses-price-guide-india).',
+        ],
+      },
+    ],
+    sources: {
+      keka: { title: '10 engaging Christmas celebration ideas in office', publisher: 'Keka', date: 'updated 24 May 2026', url: 'https://www.keka.com/christmas-celebration-ideas-in-office' },
+    },
+  },
+
+  // ---------------------------------------------------------------------------------------------
+  {
+    slug: 'party-glasses-price-guide-india',
+    title: 'Party glasses prices in India: paper, LED and custom name glasses compared',
+    seoTitle: 'Party Glasses Prices in India: Paper, LED and Name Glasses',
+    description:
+      'What party glasses cost in India: paper and plastic goggles, LED glasses, name sunglasses and 3D-printed name glasses, compared on price and use.',
+    topic: 'Party glasses',
+    datePublished: '2026-12-13',
+    dateModified: '2026-12-13',
+    readingMinutes: 4,
+    cta: {
+      question: 'Want glasses with your own text?',
+      text: 'Our 3D-printed name glasses cost ₹300 a pair, or ₹170 a pair in a pack of 10, plus shipping. We dispatch within 2 days of confirming.',
+      href: '/party-spectacles#order',
+      button: 'Order Now',
+    },
+    hero: {
+      src: '/blog/party-glasses-price-guide-india/hero.webp',
+      og: '/blog/party-glasses-price-guide-india/og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Three custom party glasses side by side, reading TEAM BRIDE, HAPPY BDAY and I ♥ KOCHI.',
+      caption: 'Custom name glasses by FPCA Technologies. Pictures of the 3D models.',
+    },
+    summary: [
+      'Plain paper and plastic party goggles are the cheapest: suppliers on IndiaMART list them from ₹12 to ₹80 a piece.',
+      'LED and glow glasses ranged from about ₹40 to ₹420 a piece in the listings we checked.',
+      'Most personalised bride sunglasses we saw on Etsy’s India site were listed from ₹322 to ₹650 a pair, with the name printed on the lens.',
+      'Our 3D-printed name glasses cost ₹170 to ₹300 a pair, with the text standing on top of the frame. Choose by what matters most: price per guest, a personal touch or a keepsake.',
+    ],
+    body: [
+      { type: 'p', text: 'Search for party glasses and you will find everything from paper goggles to light-up frames to sunglasses with a name on the lens, at prices from a few rupees to several hundred. We checked listings on Indian marketplaces in December 2026 to compare what each kind costs and what it is good for.' },
+      { type: 'p', text: 'Marketplace prices change often, and wholesale listings may need a minimum order, so treat these figures as a rough guide.' },
+
+      { type: 'h2', id: 'compare', text: 'The main kinds of party glasses, compared' },
+      {
+        type: 'table',
+        caption: 'Party glasses in India, December 2026',
+        head: ['Kind', 'Prices seen', 'Personalised?', 'Best for'],
+        rows: [
+          ['Paper and plastic novelty goggles', '₹12 to ₹80 a piece[^honest][^shopper][^indiamart]', 'No', 'Kids’ parties and one-time photo props'],
+          ['LED and glow glasses', '₹40 to ₹420 a piece[^shopper][^indiamart][^bigbasket]', 'No', 'Night parties and countdowns'],
+          ['Sunglasses with a name on the lens', '₹322 to ₹650 a pair[^etsybridal][^etsywedding]', 'Yes, printed on the lens', 'Bridal parties'],
+          ['3D-printed name glasses (ours)', '₹170 to ₹300 a pair', 'Yes, letters stand on top', 'Weddings, birthdays, team events and keepsakes'],
+        ],
+        note: 'Prices seen on the listed sites in December 2026, before shipping. Wholesale prices may need a minimum order.',
+      },
+
+      { type: 'h2', id: 'paper', text: 'Paper and plastic goggles: the cheapest per guest' },
+      { type: 'p', text: 'If you need a prop for every child at a big party, generic goggles are hard to beat on price. A wholesale supplier lists plastic birthday party goggles at ₹12 a piece and paper ones at ₹20,[^honest] and fancy plastic goggles are listed at about ₹70.[^shopper] They carry no names and are usually thrown away after the party.' },
+
+      { type: 'h2', id: 'led', text: 'LED and glow glasses: for night parties' },
+      { type: 'p', text: 'Light-up glasses suit dance floors and New Year countdowns. In the listings we checked, simple LED goggles started around ₹40,[^shopper] shutter-style LED glasses sold for ₹99 on BigBasket,[^bigbasket] and spiral LED glasses went up to ₹420.[^indiamart] Everyone gets the same design, and they need batteries.' },
+
+      { type: 'h2', id: 'lens', text: 'Sunglasses with a name on the lens' },
+      { type: 'p', text: 'Bridal shops sell heart-shaped and pearl sunglasses with a name, BRIDE or TEAM BRIDE printed on the lens. Most we saw on Etsy’s India site were listed from about ₹322 to ₹650 a pair.[^etsybridal][^etsywedding] The text is printed flat on the lens.' },
+
+      { type: 'h2', id: 'printed', text: '3D-printed name glasses: the text stands on top' },
+      { type: 'p', text: 'Our glasses carry your text as solid letters standing on top of the frame, up to 17 mm tall, so it shows clearly in group photos. They cost ₹300 a pair, ₹1,000 for 5 or ₹1,700 for 10 of the same design, plus shipping, and we dispatch within 2 days of confirming. They are 3D printed in PETG in Kochi and have no lenses.' },
+
+      { type: 'h2', id: 'choose', text: 'How to choose' },
+      {
+        type: 'ul',
+        items: [
+          '**Lowest price per guest:** paper or plastic goggles.',
+          '**A night party or countdown:** LED glasses.',
+          '**The bride’s name on her sunglasses:** sunglasses with a name on the lens, or name glasses with BRIDE TO BE on top.',
+          '**Names, a team or a message that shows in every photo, and a keepsake:** 3D-printed name glasses.',
+          '**Mix them:** name glasses for the birthday person or the bride squad, cheaper props for everyone else.',
+        ],
+      },
+      { type: 'p', text: 'Ideas for each occasion: [Team Bride glasses](/blog/team-bride-glasses-with-names), [birthday glasses with a name](/blog/birthday-glasses-with-name) and [Christmas and New Year office party glasses](/blog/christmas-new-year-party-glasses).' },
+
+      {
+        type: 'callout',
+        tone: 'fpca',
+        title: 'About this guide',
+        paragraphs: [
+          'FPCA Technologies, an engineering company in Kochi, makes the 3D-printed name glasses in this guide. The other prices come from other sellers’ listings.',
+          'See designs and prices on our [party glasses page](/party-spectacles).',
+        ],
+      },
+    ],
+    sources: {
+      honest: { title: 'Birthday party goggles and fancy birthday party goggles (listing)', publisher: 'Honest The Wholesale Hub, IndiaMART', date: 'accessed December 2026', url: 'https://m.indiamart.com/kibix-import-export/fancy-party-goggles.html' },
+      shopper: { title: 'Party goggles (listing)', publisher: 'Shopper World, IndiaMART', date: 'accessed December 2026', url: 'https://m.indiamart.com/imanimart/party-goggles.html' },
+      indiamart: { title: 'Party glasses (category listings)', publisher: 'IndiaMART', date: 'accessed December 2026', url: 'https://m.indiamart.com/impcat/party-glasses.html' },
+      bigbasket: { title: 'Party Propz products', publisher: 'BigBasket', date: 'accessed December 2026', url: 'https://www.bigbasket.com/pb/party-propz/' },
+      etsybridal: { title: 'Bridal eyewear', publisher: 'Etsy India', date: 'accessed December 2026', url: 'https://www.etsy.com/in-en/market/bridal_eyewear' },
+      etsywedding: { title: 'Bride and groom sunglasses', publisher: 'Etsy India', date: 'accessed December 2026', url: 'https://www.etsy.com/in-en/market/bride_and_groom_sunglasses' },
+    },
+  },
+
+  // ---------------------------------------------------------------------------------------------
+  {
     slug: 'custom-party-spectacles',
     title: 'Custom party spectacles: ideas for weddings, birthdays and Christmas, and how we make them',
     seoTitle: 'Custom Name Party Spectacles: Ideas and How They Are Made',

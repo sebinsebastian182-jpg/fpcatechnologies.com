@@ -154,7 +154,7 @@ if (!llmsFull.includes('# Page: Blog')) {
 const llmsFile = path.join(distDir, 'llms.txt');
 let llms = await readFile(llmsFile, 'utf8');
 if (!llms.includes('## Blog')) {
-  const section = ['## Blog', '', 'Sourced articles for mining professionals, and a guide to FPCA’s custom party spectacles. The full text of each is in llms-full.txt.', '', ...blogPosts.map((post) => `- [${post.title}](${blogUrl(post)}): ${post.description}`)];
+  const section = ['## Blog', '', 'Sourced articles for mining professionals, and guides to FPCA’s custom name party glasses (spectacles). The full text of each is in llms-full.txt.', '', ...blogPosts.map((post) => `- [${post.title}](${blogUrl(post)}): ${post.description}`)];
   llms = `${llms.trimEnd()}\n\n${section.join('\n')}\n`;
   await writeFile(llmsFile, llms, 'utf8');
 }

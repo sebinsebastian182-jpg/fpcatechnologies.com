@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import CareerApplicationPage from './CareerApplicationPage.jsx';
 import { trackEvent } from './analytics.js';
 import { blogAuthor, blogPath, blogPosts, getBlogPost } from './blog/posts.js';
-import { blogIndexDescription, blogIndexTitle, faqItems } from './seo.js';
+import { blogIndexDescription, blogIndexTitle, faqItems, spectacleFaqItems } from './seo.js';
 
 const openings = [
   {
@@ -25,6 +25,8 @@ const applicationFormUrl = '/career/apply';
 const linkedInUrl = 'https://www.linkedin.com/company/flying-power-cables-applications/';
 const dockingServicePath = '/drone-docking-systems';
 const spectaclesPath = '/party-spectacles';
+const whatsappNumber = '918086430571';
+const whatsappOrderUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi FPCA, I would like custom party glasses. Text on top: ')}`;
 const dockingVideoSrc = '/drone-docking-port.mp4';
 // Same animation at 720p (about 0.7 MB instead of 6.5 MB) so it starts quickly on phones.
 const dockingVideoSrcSmall = '/drone-docking-port-720p.mp4';
@@ -749,10 +751,33 @@ const spectacleOptions = [
 ];
 
 const spectacleDesigns = [
+  { src: '/shop/party-spectacles-teambride.webp', title: 'Team Bride', caption: 'For the bride’s squad. Shown in gold.', alt: 'Gold party glasses reading TEAM BRIDE on top of the frame' },
   { src: '/shop/party-spectacles-xmas.webp', title: 'Merry Xmas', caption: 'With a Christmas tree on top. Shown in red.', alt: 'Red party spectacles reading MERRY XMAS with a small Christmas tree on top of the frame' },
   { src: '/shop/party-spectacles-newyear.webp', title: 'Happy 2027', caption: 'For the New Year party. Shown in silver.', alt: 'Silver party spectacles reading HAPPY 2027 on top of the frame' },
   { src: '/shop/party-spectacles-bday.webp', title: 'Happy Bday', caption: 'Or the birthday person’s name. Shown in gold.', alt: 'Gold party spectacles reading HAPPY BDAY on top of the frame' },
 ];
+
+const spectacleIdeas = [
+  { title: 'Team Bride and weddings', copy: 'TEAM BRIDE, BRIDE TO BE or the couple’s names with a heart, for bachelorette parties, haldi, engagements and receptions.', href: '/blog/team-bride-glasses-with-names', link: 'Wedding ideas' },
+  { title: 'Birthdays', copy: 'HAPPY BDAY, BDAY GIRL, or the name and age, like ARUN 30, with letters that fit.', href: '/blog/birthday-glasses-with-name', link: 'Birthday ideas' },
+  { title: 'Christmas and New Year', copy: 'MERRY XMAS with a tree, HAPPY 2027 or your team name, in packs for the office party.', href: '/blog/christmas-new-year-party-glasses', link: 'Office party ideas' },
+  { title: 'Compare party glasses', copy: 'Paper, LED or custom name glasses: what each costs in India and which suits your party.', href: '/blog/party-glasses-price-guide-india', link: 'Price guide' },
+];
+
+function WhatsAppOrderButton({ label = 'Order on WhatsApp' }) {
+  return (
+    <a
+      className="btn inline-flex items-center gap-2 bg-[#1F9D55] text-white hover:bg-[#188247]"
+      href={whatsappOrderUrl}
+      onClick={() => trackEvent('whatsapp_click')}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <ChatIcon size={18} />
+      {label}
+    </a>
+  );
+}
 
 const spectacleOccasions = ['Wedding', 'Engagement', 'Birthday', 'Anniversary', 'Party or event', 'Corporate event', 'Festival', 'Other'];
 
@@ -930,8 +955,8 @@ function SpectaclesOrderForm() {
 }
 
 function PartySpectaclesPage() {
-  const pageTitle = 'Custom Name Party Spectacles, 3D Printed in Kochi | FPCA Technologies';
-  const pageDescription = 'Party spectacles with your names or message on top, 3D printed by FPCA Technologies in Kochi. ₹300 a pair, ₹1,000 for 5, ₹1,700 for 10, plus shipping.';
+  const pageTitle = 'Custom Name Party Glasses, 3D Printed in Kochi | FPCA Technologies';
+  const pageDescription = 'Party glasses with your names or message on top, for Team Bride, birthdays, Christmas and office parties. 3D printed in Kochi, from ₹170 a pair.';
   const canonicalUrl = `https://www.fpcatechnologies.com${spectaclesPath}`;
 
   usePageMetadata({ title: pageTitle, description: pageDescription, canonical: canonicalUrl });
@@ -939,7 +964,7 @@ function PartySpectaclesPage() {
   const steps = [
     { title: 'Tell us the text', copy: 'Fill in the order form with the names or message you want on top, how many you need and where to send them.' },
     { title: 'We confirm with you', copy: 'We call or email to confirm the design, the colour and the total with shipping. You pay by UPI or bank transfer.' },
-    { title: 'We print and ship', copy: 'Your spectacles are 3D printed in our Kochi workshop and sent to your address.' },
+    { title: 'We print and ship', copy: 'Your glasses are 3D printed in our Kochi workshop and dispatched within 2 days of confirming. For large orders we confirm the date with you.' },
   ];
 
   const details = [
@@ -950,7 +975,7 @@ function PartySpectaclesPage() {
     'A party prop with no lenses: not for eye or sun protection',
   ];
 
-  const occasions = ['Weddings and engagements', 'Birthdays and anniversaries', 'Parties and events', 'Corporate events and festivals'];
+  const occasions = ['Team Bride and weddings', 'birthdays and anniversaries', 'Christmas and New Year', 'office parties and festivals'];
 
   return (
     <>
@@ -960,20 +985,23 @@ function PartySpectaclesPage() {
         <section className="relative overflow-hidden px-5 pb-20 pt-16 sm:px-8 md:pt-24" style={{ background: 'radial-gradient(1000px 480px at 80% -10%, rgba(217,168,56,.12), transparent 60%), radial-gradient(900px 500px at 10% 20%, rgba(59,108,255,.14), transparent 60%)' }}>
           <div className="mx-auto flex max-w-content flex-wrap items-center gap-12">
             <div className="flex min-w-0 flex-1 basis-[440px] flex-col gap-6">
-              <Eyebrow tone="tertiary">Custom 3D-printed party spectacles</Eyebrow>
-              <h1 className="font-headline text-5xl leading-[1.04] sm:text-6xl md:text-7xl">Your names on top</h1>
+              <Eyebrow tone="tertiary">Custom name party glasses · 3D printed in Kochi</Eyebrow>
+              <h1 className="font-headline text-5xl leading-[1.04] sm:text-6xl md:text-7xl">Party glasses with your names on top</h1>
               <p className="max-w-[50ch] text-lg leading-relaxed text-on-surface-variant md:text-xl">
-                Tell us what to write and we make it: party spectacles with your names or message standing on the frame, 3D printed in Kochi.
+                Tell us what to write and we make it: party glasses with your names or message standing on the frame. For Team Bride, birthdays, Christmas, New Year and office parties.
               </p>
-              <p className="text-lg text-on-surface">
-                <span className="font-headline text-3xl text-white">{formatRupees(300)}</span> a pair + shipping
-              </p>
+              <div className="flex flex-col gap-1">
+                <p className="text-lg text-on-surface">
+                  <span className="font-headline text-3xl text-white">{formatRupees(300)}</span> a pair + shipping
+                </p>
+                <p className="text-[15px] text-on-surface-variant">From {formatRupees(170)} a pair in a pack of 10 · dispatched within 2 days of confirming</p>
+              </div>
               <div className="flex flex-wrap gap-3.5">
                 <a className="btn btn-primary" href="#order">
                   Order Now
                   <ArrowDown size={16} />
                 </a>
-                <a className="btn btn-ghost" href="#pricing">See Pack Prices</a>
+                <WhatsAppOrderButton />
               </div>
             </div>
             <figure className="min-w-0 flex-1 basis-[480px]">
@@ -1017,7 +1045,7 @@ function PartySpectaclesPage() {
               <h2 className="font-headline text-4xl leading-[1.08] md:text-5xl">For every celebration</h2>
               <p className="text-lg leading-relaxed text-on-surface-variant">Christmas, New Year, birthdays, weddings or your own idea. These are a few examples; write any text you like in the order form.</p>
             </div>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {spectacleDesigns.map((design) => (
                 <figure className="card overflow-hidden" key={design.src}>
                   <img alt={design.alt} className="block h-auto w-full" height="576" loading="lazy" src={design.src} width="900" />
@@ -1026,6 +1054,24 @@ function PartySpectaclesPage() {
                     <span className="text-[14px] text-muted">{design.caption}</span>
                   </figcaption>
                 </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 pb-20 sm:px-8 md:pb-24" id="ideas">
+          <div className="mx-auto flex max-w-content flex-col gap-8">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <Eyebrow>Ideas</Eyebrow>
+              <h2 className="font-headline text-3xl leading-[1.1] md:text-4xl">Ideas for your occasion</h2>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {spectacleIdeas.map((idea) => (
+                <a className="card group flex flex-col gap-3 p-6 transition-colors hover:border-accent/50" href={idea.href} key={idea.href}>
+                  <h3 className="text-lg font-bold text-white">{idea.title}</h3>
+                  <p className="flex-1 text-[15px] leading-relaxed text-on-surface-variant">{idea.copy}</p>
+                  <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#8FA8FF] group-hover:text-white">{idea.link} →</span>
+                </a>
               ))}
             </div>
           </div>
@@ -1077,12 +1123,33 @@ function PartySpectaclesPage() {
           </div>
         </section>
 
+        <section className="border-t border-white/[0.06] px-5 py-20 sm:px-8 md:py-24" id="faq">
+          <div className="mx-auto flex max-w-content flex-col gap-10">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <Eyebrow>Questions</Eyebrow>
+              <h2 className="font-headline text-4xl leading-[1.08] md:text-5xl">Before you order</h2>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {spectacleFaqItems.map((item) => (
+                <div className="card flex flex-col gap-2 p-6" key={item.question}>
+                  <h3 className="text-lg font-bold text-white">{item.question}</h3>
+                  <p className="text-[15px] leading-relaxed text-on-surface-variant">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="border-t border-white/[0.06] bg-surface-container-low px-5 py-20 sm:px-8 md:py-28" id="order">
           <div className="mx-auto flex max-w-content flex-wrap items-start gap-14">
             <div className="flex min-w-0 flex-1 basis-[360px] flex-col gap-5">
               <Eyebrow tone="tertiary">Order</Eyebrow>
               <h2 className="font-headline text-4xl leading-[1.06] md:text-[52px]">Tell us what to make</h2>
-              <p className="text-lg leading-relaxed text-on-surface-variant">Send your order request and we will get back to you to confirm everything before we print.</p>
+              <p className="text-lg leading-relaxed text-on-surface-variant">Send your order request and we will get back to you to confirm everything before we print. We dispatch within 2 days of confirming.</p>
+              <div className="flex flex-col gap-3">
+                <p className="text-sm font-semibold text-[#C9D0DC]">Quicker on WhatsApp?</p>
+                <div><WhatsAppOrderButton label="Message us on WhatsApp" /></div>
+              </div>
               <DirectContact />
             </div>
             <div className="min-w-0 flex-1 basis-[560px]">
@@ -1520,7 +1587,7 @@ function BlogIndexPage() {
             <Eyebrow>Blog</Eyebrow>
             <h1 className="max-w-3xl font-headline text-[44px] leading-[1.04] sm:text-6xl">Powering open-pit mining machines</h1>
             <p className="max-w-[62ch] text-lg leading-relaxed text-on-surface-variant md:text-xl">
-              Practical, sourced articles for mine owners, engineers and contractors on diesel costs, electric machines, the cables that feed them and the drones that survey them. Plus guides to the custom party spectacles we 3D print in Kochi.
+              Practical, sourced articles for mine owners, engineers and contractors on diesel costs, electric machines, the cables that feed them and the drones that survey them. Plus guides to the custom name party glasses we 3D print in Kochi: Team Bride, birthday and Christmas ideas, and what party glasses cost in India.
             </p>
           </div>
         </section>
@@ -1538,7 +1605,12 @@ function BlogIndexPage() {
 function BlogPostPage({ post }) {
   const citations = citationNumbers(post);
   const sources = [...citations.keys()].map((key) => ({ key, number: citations.get(key), ...post.sources[key] }));
-  const otherPosts = blogPosts.filter((other) => other.slug !== post.slug);
+  // Party glasses articles lead to the shop; list the other shop articles first, and mining articles first for mining readers.
+  const isShopPost = (item) => Boolean(item.cta?.href?.startsWith(spectaclesPath));
+  const otherPosts = blogPosts
+    .filter((other) => other.slug !== post.slug)
+    .sort((a, b) => Number(isShopPost(b) === isShopPost(post)) - Number(isShopPost(a) === isShopPost(post)))
+    .slice(0, 4);
   // Articles can bring their own call to action (the drone article leads to the drone docking form).
   const cta = {
     question: 'Planning to electrify an open pit?',
@@ -1556,7 +1628,7 @@ function BlogPostPage({ post }) {
 
   return (
     <>
-      <TopNav activePage="blog" ctaHref={enquiryFormPath} ctaLabel="Contact Us" />
+      <TopNav activePage="blog" ctaHref={isShopPost(post) ? cta.href : enquiryFormPath} ctaLabel={isShopPost(post) ? 'Order Now' : 'Contact Us'} />
       <main className="pt-[72px]">
         <article className="px-5 pb-20 pt-12 sm:px-8 md:pt-16">
           <div className="mx-auto max-w-[760px]">
@@ -1643,6 +1715,7 @@ function BlogPostPage({ post }) {
 /* ---------- Website assistant (chat button on every page) ---------- */
 
 const BotIcon = (props) => <Icon {...props}><rect height="11" rx="3" width="16" x="4" y="8" /><path d="M12 8V4.5" /><circle cx="12" cy="3.5" r="1.2" /><circle cx="9" cy="13.5" fill="currentColor" r="1.1" stroke="none" /><circle cx="15" cy="13.5" fill="currentColor" r="1.1" stroke="none" /><path d="M2 12.5v3M22 12.5v3" /></Icon>;
+const ChatIcon = (props) => <Icon {...props}><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></Icon>;
 const SendIcon = (props) => <Icon {...props}><path d="M4 12 20 4l-6 16-2.5-6.5z" /><path d="m11.5 13.5 4-4" /></Icon>;
 
 const assistantSuggestions = [

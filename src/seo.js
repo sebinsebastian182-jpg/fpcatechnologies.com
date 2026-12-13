@@ -105,11 +105,13 @@ export const partySpectaclesSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   '@id': `${siteUrl}/party-spectacles#product`,
-  name: 'Custom name party spectacles',
+  name: 'Custom name party glasses (party spectacles)',
   description:
-    'Party spectacles with the customer\'s names or message standing on top of the frame, 3D printed in PETG by FPCA Technologies in Kochi. Adult size, 140 mm wide frame, folding arms on printed bolt hinges. A party prop with no lenses.',
+    'Party glasses with the customer\'s names or message standing on top of the frame, for Team Bride and weddings, birthdays, Christmas, New Year and office parties. 3D printed in PETG by FPCA Technologies in Kochi and dispatched within 2 days of confirming the order. Adult size, 140 mm wide frame, folding arms on printed bolt hinges. A party prop with no lenses.',
+  category: 'Party supplies > Party favours',
   image: [
     `${siteUrl}/shop/party-spectacles-names.webp`,
+    `${siteUrl}/shop/party-spectacles-teambride.webp`,
     `${siteUrl}/shop/party-spectacles-xmas.webp`,
     `${siteUrl}/shop/party-spectacles-newyear.webp`,
     `${siteUrl}/shop/party-spectacles-kochi.webp`,
@@ -129,6 +131,53 @@ export const partySpectaclesSchema = {
     availability: 'https://schema.org/MadeToOrder',
     url: `${siteUrl}/party-spectacles#order`,
     seller: { '@id': `${siteUrl}/#organization` },
+  })),
+};
+
+// Questions and answers on the party spectacles page (shown on the page and given to search engines).
+export const spectacleFaqItems = [
+  {
+    question: 'How much text fits on top?',
+    answer:
+      'About 10 letters at full size, with letters 17 mm tall; a heart counts as one letter. Longer text still fits with smaller letters: TEAM BRIDE uses 16 mm letters and MERRY XMAS with a tree uses 13 mm.',
+  },
+  {
+    question: 'How fast do you send them?',
+    answer:
+      'We dispatch within 2 days of confirming your order. Delivery after that depends on the courier and your location. For large orders we confirm the date with you, so tell us when you need them.',
+  },
+  {
+    question: 'Can a pack have different names?',
+    answer:
+      'A pack is one design printed 5 or 10 times. For a bridal party, order a pack of TEAM BRIDE and one pair of BRIDE TO BE. A different name on every pair is ₹300 a pair.',
+  },
+  {
+    question: 'What colours can I choose?',
+    answer: 'Tell us the colour you would like in the order form. We confirm the colours we have in stock before we print.',
+  },
+  {
+    question: 'How do I pay?',
+    answer:
+      'Nothing is paid on this website. We call or message you to confirm the design and the total with shipping, then you pay by UPI or bank transfer.',
+  },
+  {
+    question: 'Can I order on WhatsApp?',
+    answer: 'Yes. Message us on WhatsApp at +91 80864 30571 with your text, the number of pairs and your delivery address.',
+  },
+  {
+    question: 'Are they real glasses?',
+    answer: 'No. They are party props with no lenses and give no eye or sun protection, so do not wear them for driving.',
+  },
+];
+
+export const spectacleFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${siteUrl}/party-spectacles#faq`,
+  mainEntity: spectacleFaqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 };
 
@@ -224,7 +273,7 @@ export const faqSchema = {
 
 export const blogIndexTitle = 'Blog: Open-Pit Mining Power and Electrification | FPCA Technologies';
 export const blogIndexDescription =
-  'Practical, sourced articles for mine owners and engineers on powering open-pit (opencast) mining machines: diesel costs, electric shovels and excavators, trolley assist, batteries, trailing cables and drones. Plus guides to FPCA’s custom 3D-printed party spectacles.';
+  'Practical, sourced articles for mine owners and engineers on powering open-pit (opencast) mining machines: diesel costs, electric shovels and excavators, trolley assist, batteries, trailing cables and drones. Plus guides to FPCA’s custom 3D-printed name party glasses.';
 
 const breadcrumbSchema = (items) => ({
   '@context': 'https://schema.org',
@@ -331,11 +380,11 @@ export const pages = [
   },
   {
     path: '/party-spectacles',
-    title: 'Custom Name Party Spectacles, 3D Printed in Kochi | FPCA Technologies',
+    title: 'Custom Name Party Glasses, 3D Printed in Kochi | FPCA Technologies',
     description:
-      'Party spectacles with your names or message on top, 3D printed by FPCA Technologies in Kochi. ₹300 a pair, ₹1,000 for 5, ₹1,700 for 10, plus shipping.',
+      'Party glasses with your names or message on top, for Team Bride, birthdays, Christmas and office parties. 3D printed in Kochi, from ₹170 a pair.',
     image: `${siteUrl}/shop/og.jpg`,
-    schemas: [organizationSchema, partySpectaclesSchema],
+    schemas: [organizationSchema, partySpectaclesSchema, spectacleFaqSchema],
   },
   {
     path: '/career',
