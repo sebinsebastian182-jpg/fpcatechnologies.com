@@ -12,7 +12,7 @@ export const logoUrl = `${siteUrl}/fpca-logo.png`;
 
 export const postalAddress = {
   '@type': 'PostalAddress',
-  streetAddress: 'Maker Village, KINFRA Hi-Tech Park',
+  streetAddress: 'Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park',
   addressLocality: 'Kalamassery, Kochi',
   addressRegion: 'Kerala',
   postalCode: '683503',
@@ -150,7 +150,7 @@ export const jobPostingSchema = {
     '@type': 'Place',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Maker Village, KINFRA Hi-Tech Park',
+      streetAddress: 'Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park',
       addressLocality: 'Kalamassery',
       addressRegion: 'Kerala',
       postalCode: '683503',
@@ -205,7 +205,7 @@ export const faqItems = [
   {
     question: 'Where are you based?',
     answer:
-      'We are incubated at Maker Village, Kerala Startup Mission\'s integrated startup complex at KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.',
+      'Our office is at the Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.',
   },
 ];
 
@@ -356,7 +356,7 @@ export const pages = [
     path: '/career/apply',
     title: 'Apply — UAV Robotics Software Intern | FPCA Technologies',
     description:
-      'Application form for the UAV Robotics Software Intern position at FPCA Technologies, Maker Village, KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503.',
+      'Application form for the UAV Robotics Software Intern position at FPCA Technologies, Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503.',
     schemas: [organizationSchema, jobPostingSchema],
   },
   {
@@ -364,7 +364,7 @@ export const pages = [
     canonical: '/career/apply',
     title: 'Apply — UAV Robotics Software Intern | FPCA Technologies',
     description:
-      'Application form for the UAV Robotics Software Intern position at FPCA Technologies, Maker Village, KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503.',
+      'Application form for the UAV Robotics Software Intern position at FPCA Technologies, Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503.',
     schemas: [organizationSchema, jobPostingSchema],
   },
   ...blogPages,

@@ -9,7 +9,7 @@ import { faqItems } from '../src/seo.js';
 const siteFacts = `
 COMPANY
 - FPCA Technologies Private Limited is an Indian deep-technology company in Kochi, Kerala.
-- Address shown on the website: Maker Village, KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
+- Address shown on the website: Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
 - Email: admin@fpcatechnologies.com. Phone: +91 80864 30571. LinkedIn: https://www.linkedin.com/company/flying-power-cables-applications/
 - Website pages: home (/), drone docking systems (/drone-docking-systems), party spectacles shop (/party-spectacles), blog (/blog), careers (/career).
 
@@ -37,7 +37,7 @@ CUSTOM PARTY SPECTACLES (shop, page /party-spectacles)
 - Guide article: /blog/custom-party-spectacles
 
 CAREERS (page /career)
-- Current opening: UAV Robotics Software Intern. Internship, 3 months, on-site at Maker Village, KINFRA Hi-Tech Park, Kalamassery, Kochi. Focus: UAV autonomy, robotics software, flight control integration, simulation and field testing.
+- Current opening: UAV Robotics Software Intern. Internship, 3 months, on-site at Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi. Focus: UAV autonomy, robotics software, flight control integration, simulation and field testing.
 - Apply with the form at /career/apply. Questions: admin@fpcatechnologies.com.
 `.trim();
 

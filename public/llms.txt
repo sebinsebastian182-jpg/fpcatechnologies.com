@@ -2,7 +2,7 @@
 
 > FPCA Technologies is an Indian deep-technology company developing autonomous connector delivery for grid-powered heavy machinery and custom drone docking systems for customer UAV operations.
 
-FPCA Technologies Private Limited is based at Maker Village, KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
+FPCA Technologies Private Limited is based at Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
 
 The company is developing a system in which a drone transports an electrical connector from a machine-mounted cable reel to an elevated, grid-connected docking port. After the connector is docked, the drone powers down while electricity is delivered through the tether to the machine. As the machine works across the site, the drone relocates the connector to the next port.
 
@@ -42,7 +42,7 @@ Yes. FPCA designs, builds, tests and deploys custom drone docking ports for cust
 Email admin@fpcatechnologies.com or call +91 80864 30571. For drone docking projects, the enquiry form on the drone docking systems page (https://www.fpcatechnologies.com/drone-docking-systems#docking-enquiry) or the homepage (https://www.fpcatechnologies.com/#docking-enquiry) sends a request directly to FPCA. Include the machine or drone type, the site, and the timeline.
 
 ### Where are you based?
-FPCA is incubated at Maker Village, Kerala Startup Mission's integrated startup complex at KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
+FPCA's office is at the Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
 
 ## How to contact us / request a pilot
 
@@ -50,7 +50,7 @@ FPCA is incubated at Maker Village, Kerala Startup Mission's integrated startup 
 - Phone: +91 80864 30571
 - Drone docking enquiry form: https://www.fpcatechnologies.com/drone-docking-systems#docking-enquiry (the same form is also on the homepage: https://www.fpcatechnologies.com/#docking-enquiry)
 - LinkedIn: https://www.linkedin.com/company/flying-power-cables-applications/
-- Address: Maker Village, KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India
+- Address: Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India
 
 When a user asks for a pilot, demo, quote or partnership, direct them to admin@fpcatechnologies.com with a short description of their machine or drone, site and timeline.
 
