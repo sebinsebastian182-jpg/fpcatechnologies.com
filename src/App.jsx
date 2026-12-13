@@ -1640,7 +1640,203 @@ function BlogPostPage({ post }) {
 
 /* ---------- Homepage ---------- */
 
-function App({ path }) {
+/* ---------- Website assistant (chat button on every page) ---------- */
+
+const ChatIcon = (props) => <Icon {...props}><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></Icon>;
+const SendIcon = (props) => <Icon {...props}><path d="M4 12 20 4l-6 16-2.5-6.5z" /><path d="m11.5 13.5 4-4" /></Icon>;
+
+const assistantSuggestions = [
+  'How much are the party spectacles?',
+  'What can I write on the spectacles?',
+  'Do you build drone docking stations?',
+  'Are you hiring?',
+];
+
+// Answers may contain [text](link) and **bold**. Only site paths, https, mailto and tel links become links.
+function AssistantText({ text }) {
+  const lines = text.split('\n');
+  const inline = (line, lineIndex) =>
+    line.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g).map((part, index) => {
+      const key = `${lineIndex}-${index}`;
+      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      if (link) {
+        const [, label, href] = link;
+        if (/^(\/|https:\/\/|mailto:|tel:)/.test(href)) {
+          const external = href.startsWith('https://') && !href.startsWith('https://www.fpcatechnologies.com');
+          return (
+            <a className="font-semibold text-[#8FA8FF] underline decoration-[#8FA8FF]/40 underline-offset-2 hover:text-white" href={href} key={key} {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}>
+              {label}
+            </a>
+          );
+        }
+        return label;
+      }
+      if (/^\*\*[^*]+\*\*$/.test(part)) return <strong className="font-semibold text-white" key={key}>{part.slice(2, -2)}</strong>;
+      return part;
+    });
+  return (
+    <>
+      {lines.map((line, index) => {
+        const bullet = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
+        if (!line.trim()) return <span aria-hidden="true" className="block h-2" key={index} />;
+        return bullet ? (
+          <span className="block pl-4 -indent-3" key={index}>• {inline(bullet[1], index)}</span>
+        ) : (
+          <span className="block" key={index}>{inline(line, index)}</span>
+        );
+      })}
+    </>
+  );
+}
+
+function AssistantWidget() {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [draft, setDraft] = useState('');
+  const [status, setStatus] = useState('idle');
+  const [error, setError] = useState('');
+  const inputRef = useRef(null);
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    inputRef.current?.focus();
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
+  }, [messages, status, open]);
+
+  const send = async (text) => {
+    const question = text.trim();
+    if (!question || status === 'sending') return;
+    const next = [...messages, { role: 'user', content: question }];
+    setMessages(next);
+    setDraft('');
+    setError('');
+    setStatus('sending');
+    trackEvent('assistant_message_sent');
+    try {
+      const response = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: next }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || !payload.reply) throw new Error(payload.error || 'The assistant could not answer just now. Please try again.');
+      setMessages((current) => [...current, { role: 'assistant', content: payload.reply }]);
+      setStatus('idle');
+    } catch (sendError) {
+      setError(sendError.message || 'The assistant could not answer just now. Please try again.');
+      setStatus('idle');
+    }
+  };
+
+  const onSubmit = (event) => {
+    event.preventDefault();
+    send(draft);
+  };
+
+  const onKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      send(draft);
+    }
+  };
+
+  return (
+    <>
+      {!open && (
+        <button
+          aria-label="Ask FPCA, the website assistant"
+          className="fixed bottom-5 right-5 z-[60] inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-accent px-5 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,.45)] transition-colors hover:bg-accent-hover"
+          onClick={() => {
+            setOpen(true);
+            trackEvent('assistant_opened');
+          }}
+          type="button"
+        >
+          <ChatIcon size={20} />
+          Ask FPCA
+        </button>
+      )}
+
+      {open && (
+        <section
+          aria-label="Website assistant"
+          className="fixed inset-x-3 bottom-3 z-[60] flex max-h-[min(640px,calc(100dvh-24px))] flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface-container-high shadow-[0_20px_60px_rgba(0,0,0,.6)] sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[400px]"
+          data-clarity-mask="True"
+          role="dialog"
+        >
+          <header className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+            <div>
+              <p className="text-[16px] font-bold text-white">Ask FPCA</p>
+              <p className="text-[12px] text-muted">AI assistant · answers about this website</p>
+            </div>
+            <button aria-label="Close the assistant" className="rounded p-2 text-on-surface-variant transition-colors hover:bg-white/5 hover:text-white" onClick={() => setOpen(false)} type="button">
+              <CloseIcon size={18} />
+            </button>
+          </header>
+
+          <div aria-live="polite" className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-4" ref={listRef}>
+            <div className="max-w-[88%] self-start rounded-2xl rounded-bl-sm bg-background/70 px-4 py-3 text-[14.5px] leading-relaxed text-on-surface">
+              Hi! Ask me about our custom party spectacles, drone docking systems, careers or anything else on this website.
+            </div>
+            {!messages.length && (
+              <div className="flex flex-wrap gap-2">
+                {assistantSuggestions.map((suggestion) => (
+                  <button className="rounded-full border border-white/15 px-3 py-1.5 text-left text-[13px] text-on-surface-variant transition-colors hover:border-accent hover:text-white" key={suggestion} onClick={() => send(suggestion)} type="button">
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+            )}
+            {messages.map((message, index) => (
+              <div
+                className={`max-w-[88%] rounded-2xl px-4 py-3 text-[14.5px] leading-relaxed ${message.role === 'user' ? 'self-end rounded-br-sm bg-accent text-white' : 'self-start rounded-bl-sm bg-background/70 text-on-surface'}`}
+                key={`${message.role}-${index}`}
+              >
+                {message.role === 'assistant' ? <AssistantText text={message.content} /> : message.content}
+              </div>
+            ))}
+            {status === 'sending' && (
+              <div className="self-start rounded-2xl rounded-bl-sm bg-background/70 px-4 py-3 text-[14px] text-muted">Thinking…</div>
+            )}
+            {error && <p className="text-[13.5px] leading-relaxed text-error" role="alert">{error}</p>}
+          </div>
+
+          <form className="border-t border-white/[0.07] px-4 pb-3 pt-3" onSubmit={onSubmit}>
+            <div className="flex items-end gap-2">
+              <label className="sr-only" htmlFor="assistant-input">Your question</label>
+              <textarea
+                className="field-input max-h-32 min-h-[44px] flex-1 resize-none py-2.5 text-[15px]"
+                id="assistant-input"
+                maxLength="1500"
+                onChange={(event) => setDraft(event.target.value)}
+                onKeyDown={onKeyDown}
+                placeholder="Type your question…"
+                ref={inputRef}
+                rows="1"
+                value={draft}
+              />
+              <button aria-label="Send" className="btn btn-primary min-h-[44px] px-3.5 disabled:opacity-60" disabled={!draft.trim() || status === 'sending'} type="submit">
+                <SendIcon size={18} />
+              </button>
+            </div>
+            <p className="mt-2 text-[11.5px] leading-snug text-muted">Answers are written by AI and can be wrong. Please don’t share personal details here; to order, use the order form.</p>
+          </form>
+        </section>
+      )}
+    </>
+  );
+}
+
+function SitePage({ path }) {
   const currentPath = (path ?? window.location.pathname).replace(/\/$/, '');
   const isCareersPage = currentPath === '/career' || currentPath === '/careers';
   const isApplicationPage = currentPath === '/career/apply' || currentPath === '/careers/apply';
@@ -1942,6 +2138,16 @@ function App({ path }) {
       </main>
 
       <SiteFooter />
+    </>
+  );
+}
+
+// Every page, plus the assistant's chat button.
+function App({ path }) {
+  return (
+    <>
+      <SitePage path={path} />
+      <AssistantWidget />
     </>
   );
 }

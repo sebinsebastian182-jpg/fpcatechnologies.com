@@ -10,7 +10,10 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       globals: {
+        AbortController: 'readonly',
         Buffer: 'readonly',
+        clearTimeout: 'readonly',
+        setTimeout: 'readonly',
         FileReader: 'readonly',
         URL: 'readonly',
         console: 'readonly',
