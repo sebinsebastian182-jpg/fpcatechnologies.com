@@ -12,6 +12,144 @@ export const blogAuthor = 'FPCA Technologies';
 export const blogPosts = [
   // ---------------------------------------------------------------------------------------------
   {
+    slug: 'custom-party-spectacles',
+    title: 'Custom party spectacles: ideas for weddings, birthdays and Christmas, and how we make them',
+    seoTitle: 'Custom Name Party Spectacles: Ideas and How They Are Made',
+    description:
+      'Ideas for custom party spectacles with names or a message on top, for weddings, birthdays, Christmas and New Year, how much text fits, and how FPCA 3D prints them in Kochi.',
+    topic: 'Custom party spectacles',
+    datePublished: '2026-12-13',
+    dateModified: '2026-12-13',
+    readingMinutes: 4,
+    // Call to action in the summary box and at the end: this article leads to the spectacles order form.
+    cta: {
+      question: 'Want spectacles with your text?',
+      text: 'Tell us what to write, how many pairs you need and where to send them. We confirm the design and the shipping with you before we print.',
+      href: '/party-spectacles#order',
+      button: 'Order Now',
+    },
+    hero: {
+      src: '/blog/custom-party-spectacles/hero.webp',
+      og: '/blog/custom-party-spectacles/og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Gold party spectacles with the names ANU and DEV and a heart standing on top of the frame.',
+      caption: 'A sample wedding design. Picture of the 3D model by FPCA Technologies.',
+    },
+    summary: [
+      'Party spectacles with names or a short message standing on top of the frame make an event photo look like your event, not anyone’s.',
+      'Popular ideas: the couple’s names with a heart for a wedding, HAPPY BDAY or the birthday person’s name, MERRY XMAS with a tree, HAPPY 2027 for New Year, or a team or city name.',
+      'About 10 letters fit across the top at full size, 17 mm tall. Longer text still works with smaller letters.',
+      'We 3D print them in PETG in Kochi. The arms fold on printed bolt hinges, with no metal parts.',
+      'Prices: ₹300 for one pair, ₹1,000 for a pack of 5 and ₹1,700 for a pack of 10 of the same design, plus shipping.',
+    ],
+    body: [
+      { type: 'p', text: 'Novelty glasses are a party favourite: everyone puts them on for the group photo. Ours carry your own words. The names, the occasion or a short message stand on top of the frame, so every picture says whose day it was.' },
+      { type: 'p', text: 'This guide gives ideas for different occasions, explains how much text fits, and shows how we design and 3D print each pair in our Kochi workshop.' },
+
+      { type: 'h2', id: 'ideas', text: 'Ideas for every occasion' },
+      {
+        type: 'ul',
+        items: [
+          '**Weddings and engagements.** The couple’s names with a heart between them, like ANU ♥ DEV. Order a pack for the bridal party or for every guest at the table.',
+          '**Birthdays.** HAPPY BDAY, the birthday person’s name, or both on different pairs.',
+          '**Christmas.** MERRY XMAS with a small Christmas tree on top.',
+          '**New Year.** HAPPY 2027 for the countdown party.',
+          '**Anniversaries.** The couple’s names, or the number of years.',
+          '**Corporate events and festivals.** Your team, event or city name, like I ♥ KOCHI.',
+        ],
+      },
+      {
+        type: 'figure',
+        src: '/shop/party-spectacles-xmas.webp',
+        width: 900,
+        height: 576,
+        alt: 'Red party spectacles reading MERRY XMAS with a small Christmas tree on top of the frame.',
+        caption: 'MERRY XMAS with a tree, shown in red.',
+      },
+
+      { type: 'h2', id: 'text', text: 'How much text fits?' },
+      { type: 'p', text: 'The frame is 140 mm wide, sized for adults. At full size the letters are 17 mm tall, and about 10 letters fit across the top, counting a heart as one. Longer text still works: we make the letters smaller so it fits. MERRY XMAS with a tree, for example, uses 13 mm letters.' },
+      {
+        type: 'table',
+        caption: 'Examples from our designs',
+        head: ['Text on top', 'Letter height'],
+        rows: [
+          ['ANU ♥ DEV', '17 mm'],
+          ['I ♥ KOCHI', '17 mm'],
+          ['HAPPY 2027', '16 mm'],
+          ['HAPPY BDAY', '15 mm'],
+          ['MERRY XMAS with a tree', '13 mm'],
+        ],
+        note: 'Letter heights are rounded to the nearest millimetre.',
+      },
+      { type: 'p', text: 'A few tips for text that reads well in photos:' },
+      {
+        type: 'ul',
+        items: [
+          '**Keep it short.** Two short names or two or three words read best from across a room.',
+          '**Capital letters read best.** That is how we show the examples on this page.',
+          '**Letters, numbers and a heart work best.** Ask us about other symbols, like the Christmas tree.',
+        ],
+      },
+      {
+        type: 'figure',
+        src: '/shop/party-spectacles-newyear.webp',
+        width: 900,
+        height: 576,
+        alt: 'Silver party spectacles reading HAPPY 2027 on top of the frame.',
+        caption: 'HAPPY 2027, shown in silver.',
+      },
+
+      { type: 'h2', id: 'how', text: 'How we make them' },
+      {
+        type: 'ol',
+        items: [
+          '**We design the front around your text.** The letters are joined to the top of the frame so the whole front is one solid piece.',
+          '**We 3D print it in PETG.** PETG is a tough, light plastic. The front prints lying flat, so the letters come out crisp.',
+          '**We print the arms and hinge bolts.** Each arm folds on a printed bolt that screws straight into the arm, with no nut, pin or metal part. You can tighten or loosen the hinge with a coin.',
+          '**We check and send them.** Each pair is assembled and sent to your address.',
+        ],
+      },
+      { type: 'p', text: 'These are party props, not eyewear. They have no lenses and give no eye or sun protection, so do not wear them for driving.' },
+
+      { type: 'h2', id: 'order', text: 'Prices and how to order' },
+      {
+        type: 'table',
+        caption: 'Prices',
+        head: ['Option', 'Price', 'Per pair'],
+        rows: [
+          ['1 pair', '₹300', '₹300'],
+          ['Pack of 5, same design', '₹1,000', '₹200'],
+          ['Pack of 10, same design', '₹1,700', '₹170'],
+        ],
+        note: 'Shipping is added to every order and confirmed with you before you pay.',
+      },
+      {
+        type: 'ol',
+        items: [
+          '**Send an order request.** Use the [order form](/party-spectacles#order): write the text, choose a pair or a pack, and give your delivery address. Add the date you need them by.',
+          '**We confirm with you.** We call or email to confirm the design, the colour and the total with shipping. You pay by UPI or bank transfer.',
+          '**We print and ship.** Your spectacles are made in Kochi and sent to you.',
+        ],
+      },
+
+      { type: 'h2', id: 'fpca', text: 'Why an engineering company makes party spectacles' },
+      {
+        type: 'callout',
+        tone: 'fpca',
+        title: 'Made in our Kochi workshop',
+        paragraphs: [
+          'FPCA Technologies is an engineering company in Kochi. We design parts in CAD and 3D print them for our own prototypes and for clients, and the spectacles are made the same way: each front is modelled around the customer’s text and printed on our own printer.',
+          'See all designs and prices on our [party spectacles page](/party-spectacles).',
+        ],
+      },
+    ],
+    sources: {},
+  },
+
+  // ---------------------------------------------------------------------------------------------
+  {
     slug: 'drones-in-mining',
     title: 'Drones in mining: surveys, stockpiles, blasting and the move to drone docks',
     seoTitle: 'Drones in Mining: Surveys, Stockpiles, Blasting and Drone Docks',

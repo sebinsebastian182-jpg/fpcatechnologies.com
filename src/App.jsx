@@ -1520,7 +1520,7 @@ function BlogIndexPage() {
             <Eyebrow>Blog</Eyebrow>
             <h1 className="max-w-3xl font-headline text-[44px] leading-[1.04] sm:text-6xl">Powering open-pit mining machines</h1>
             <p className="max-w-[62ch] text-lg leading-relaxed text-on-surface-variant md:text-xl">
-              Practical, sourced articles for mine owners, engineers and contractors on diesel costs, electric machines, the cables that feed them and the drones that survey them.
+              Practical, sourced articles for mine owners, engineers and contractors on diesel costs, electric machines, the cables that feed them and the drones that survey them. Plus guides to the custom party spectacles we 3D print in Kochi.
             </p>
           </div>
         </section>
@@ -1544,6 +1544,7 @@ function BlogPostPage({ post }) {
     question: 'Planning to electrify an open pit?',
     text: 'Tell us about your machines, your site and your timeline, and we will reply with next steps.',
     href: enquiryFormPath,
+    button: 'Share Your Requirement',
     ...post.cta,
   };
 
@@ -1584,7 +1585,7 @@ function BlogPostPage({ post }) {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/[0.07] pt-5">
                 <p className="text-[15px] font-semibold text-on-surface">{cta.question}</p>
                 <a className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary transition-colors hover:text-[#8FA8FF]" href={cta.href}>
-                  Share Your Requirement
+                  {cta.button}
                   <ArrowRight size={16} />
                 </a>
               </div>
@@ -1597,13 +1598,14 @@ function BlogPostPage({ post }) {
               <p className="text-[16px] leading-relaxed text-on-surface-variant">{cta.text}</p>
               <div>
                 <a className="btn btn-primary" href={cta.href}>
-                  Share Your Requirement
+                  {cta.button}
                   <ArrowRight size={16} />
                 </a>
               </div>
               <DirectContact />
             </aside>
 
+            {sources.length ? (
             <section aria-labelledby="sources-heading" className="mt-14">
               <h2 className="mb-4 font-headline text-[28px] text-on-surface" id="sources-heading">Sources</h2>
               <ol className="flex list-decimal flex-col gap-2.5 pl-6 text-[14px] leading-relaxed text-muted marker:text-muted">
@@ -1618,6 +1620,7 @@ function BlogPostPage({ post }) {
                 Figures were checked against these sources in {formatDate(post.dateModified).replace(/^\d+ /, '')}. Prices and rules change, so use your own numbers. This article is general information, not engineering, legal or financial advice.
               </p>
             </section>
+            ) : null}
 
             {otherPosts.length ? (
               <section aria-labelledby="read-next" className="mt-16">

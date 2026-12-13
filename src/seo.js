@@ -224,7 +224,7 @@ export const faqSchema = {
 
 export const blogIndexTitle = 'Blog: Open-Pit Mining Power and Electrification | FPCA Technologies';
 export const blogIndexDescription =
-  'Practical, sourced articles for mine owners and engineers on powering open-pit (opencast) mining machines: diesel costs, electric shovels and excavators, trolley assist, batteries, trailing cables and drones.';
+  'Practical, sourced articles for mine owners and engineers on powering open-pit (opencast) mining machines: diesel costs, electric shovels and excavators, trolley assist, batteries, trailing cables and drones. Plus guides to FPCA’s custom 3D-printed party spectacles.';
 
 const breadcrumbSchema = (items) => ({
   '@context': 'https://schema.org',
@@ -232,6 +232,8 @@ const breadcrumbSchema = (items) => ({
   itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })),
 });
 
+// The blog index keeps a mining article's picture as its share image, whichever article is newest.
+const blogIndexImagePost = blogPosts.find((post) => post.slug === 'drones-in-mining') || blogPosts[0];
 const blogPostUrl = (post) => `${siteUrl}${blogPath}/${post.slug}`;
 
 const blogPostingSchema = (post) => ({
@@ -273,7 +275,7 @@ const blogPages = [
     path: blogPath,
     title: blogIndexTitle,
     description: blogIndexDescription,
-    image: `${siteUrl}${blogPosts[0].hero.og}`,
+    image: `${siteUrl}${blogIndexImagePost.hero.og}`,
     schemas: [
       organizationSchema,
       blogSchema,
