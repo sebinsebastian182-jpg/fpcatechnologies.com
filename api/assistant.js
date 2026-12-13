@@ -13,7 +13,7 @@ const MAX_MESSAGE_CHARS = 1_500;
 const MAX_REPLY_TOKENS = 600;
 const RATE_LIMIT = { windowMs: 10 * 60 * 1_000, max: 30 }; // per visitor address, per running instance
 
-const ALLOWED_ORIGINS = [/^https:\/\/(www\.)?fpcatechnologies\.com$/, /^https:\/\/fpcatechnologie[a-z0-9-]*\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
+export const ALLOWED_ORIGINS = [/^https:\/\/(www\.)?fpcatechnologies\.com$/, /^https:\/\/fpcatechnologie[a-z0-9-]*\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
 
 const SYSTEM_RULES = `You are the assistant on the website of FPCA Technologies Private Limited (fpcatechnologies.com), a deep-technology company in Kochi, Kerala, India. Visitors ask you about the company, its products and services, and the website.
 

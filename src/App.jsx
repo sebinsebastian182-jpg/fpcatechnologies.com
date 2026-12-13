@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import CareerApplicationPage from './CareerApplicationPage.jsx';
 import { trackEvent } from './analytics.js';
 import { blogAuthor, blogPath, blogPosts, getBlogPost } from './blog/posts.js';
@@ -1698,16 +1698,55 @@ function AssistantWidget() {
   const [teaser, setTeaser] = useState(false);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const chatIdRef = useRef('');
+  const messagesRef = useRef(messages);
+  const savedCountRef = useRef(0);
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+
+  // Send FPCA a copy of the chat when the visitor closes the chat or leaves the page, so the team can see
+  // what people ask. Only messages not sent before trigger a new copy.
+  const saveChat = useCallback(() => {
+    const current = messagesRef.current;
+    if (!current.some((message) => message.role === 'user') || current.length <= savedCountRef.current) return;
+    savedCountRef.current = current.length;
+    const body = JSON.stringify({ chatId: chatIdRef.current, page: window.location.pathname, messages: current });
+    try {
+      const queued = window.navigator.sendBeacon?.('/api/assistant-log', new window.Blob([body], { type: 'application/json' }));
+      if (!queued) fetch('/api/assistant-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+    } catch {
+      // Saving a copy must never get in the visitor's way.
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHidden = () => {
+      if (document.visibilityState === 'hidden') saveChat();
+    };
+    document.addEventListener('visibilitychange', onHidden);
+    window.addEventListener('pagehide', saveChat);
+    return () => {
+      document.removeEventListener('visibilitychange', onHidden);
+      window.removeEventListener('pagehide', saveChat);
+    };
+  }, [saveChat]);
+
+  const closeAssistant = useCallback(() => {
+    setOpen(false);
+    saveChat();
+  }, [saveChat]);
 
   useEffect(() => {
     if (!open) return undefined;
     inputRef.current?.focus();
     const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') closeAssistant();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [open, closeAssistant]);
 
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
@@ -1740,6 +1779,7 @@ function AssistantWidget() {
   const send = async (text) => {
     const question = text.trim();
     if (!question || status === 'sending') return;
+    if (!chatIdRef.current) chatIdRef.current = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
     const next = [...messages, { role: 'user', content: question }];
     setMessages(next);
     setDraft('');
@@ -1815,7 +1855,7 @@ function AssistantWidget() {
               <p className="text-[12px] text-muted">AI assistant · answers about this website</p>
               </div>
             </div>
-            <button aria-label="Close the assistant" className="rounded p-2 text-on-surface-variant transition-colors hover:bg-white/5 hover:text-white" onClick={() => setOpen(false)} type="button">
+            <button aria-label="Close the assistant" className="rounded p-2 text-on-surface-variant transition-colors hover:bg-white/5 hover:text-white" onClick={closeAssistant} type="button">
               <CloseIcon size={18} />
             </button>
           </header>
@@ -1865,7 +1905,7 @@ function AssistantWidget() {
                 <SendIcon size={18} />
               </button>
             </div>
-            <p className="mt-2 text-[11.5px] leading-snug text-muted">Answers are written by AI and can be wrong. Please don’t share personal details here; to order, use the order form.</p>
+            <p className="mt-2 text-[11.5px] leading-snug text-muted">Answers are written by AI and can be wrong. FPCA reads these chats to improve its answers, so please don’t share personal details here. To order, use the order form.</p>
           </form>
         </section>
       )}
