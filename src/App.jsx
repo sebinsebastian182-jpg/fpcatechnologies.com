@@ -1642,7 +1642,7 @@ function BlogPostPage({ post }) {
 
 /* ---------- Website assistant (chat button on every page) ---------- */
 
-const ChatIcon = (props) => <Icon {...props}><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></Icon>;
+const BotIcon = (props) => <Icon {...props}><rect height="11" rx="3" width="16" x="4" y="8" /><path d="M12 8V4.5" /><circle cx="12" cy="3.5" r="1.2" /><circle cx="9" cy="13.5" fill="currentColor" r="1.1" stroke="none" /><circle cx="15" cy="13.5" fill="currentColor" r="1.1" stroke="none" /><path d="M2 12.5v3M22 12.5v3" /></Icon>;
 const SendIcon = (props) => <Icon {...props}><path d="M4 12 20 4l-6 16-2.5-6.5z" /><path d="m11.5 13.5 4-4" /></Icon>;
 
 const assistantSuggestions = [
@@ -1695,6 +1695,7 @@ function AssistantWidget() {
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [teaser, setTeaser] = useState(false);
   const inputRef = useRef(null);
   const listRef = useRef(null);
 
@@ -1711,6 +1712,30 @@ function AssistantWidget() {
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
   }, [messages, status, open]);
+
+  // A small "Need help?" bubble beside the button, once per visit, for a few seconds.
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = window.sessionStorage.getItem('fpca-assistant-teaser') === '1';
+      window.sessionStorage.setItem('fpca-assistant-teaser', '1');
+    } catch {
+      // Storage can be blocked; the bubble then shows on each page, which is harmless.
+    }
+    if (seen) return undefined;
+    const show = window.setTimeout(() => setTeaser(true), 2500);
+    const hide = window.setTimeout(() => setTeaser(false), 10_000);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+    };
+  }, []);
+
+  const openAssistant = () => {
+    setTeaser(false);
+    setOpen(true);
+    trackEvent('assistant_opened');
+  };
 
   const send = async (text) => {
     const question = text.trim();
@@ -1752,18 +1777,27 @@ function AssistantWidget() {
   return (
     <>
       {!open && (
-        <button
-          aria-label="Ask FPCA, the website assistant"
-          className="fixed bottom-5 right-5 z-[60] inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-accent px-5 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,.45)] transition-colors hover:bg-accent-hover"
-          onClick={() => {
-            setOpen(true);
-            trackEvent('assistant_opened');
-          }}
-          type="button"
-        >
-          <ChatIcon size={20} />
-          Ask FPCA
-        </button>
+        <div className="fixed bottom-5 right-5 z-[60] flex items-center gap-3">
+          {teaser && (
+            <button
+              className="relative rounded-2xl rounded-br-sm border border-white/10 bg-surface-container-high px-4 py-2.5 text-left text-[14px] text-on-surface shadow-[0_10px_30px_rgba(0,0,0,.45)]"
+              onClick={openAssistant}
+              type="button"
+            >
+              Hi! Need help? <span className="font-semibold text-white">Ask us</span>
+            </button>
+          )}
+          <button
+            aria-label="Chat with the FPCA assistant"
+            className="relative grid h-14 w-14 place-items-center rounded-full bg-accent text-white shadow-[0_10px_30px_rgba(0,0,0,.5)] transition-[transform,background-color] duration-150 hover:scale-105 hover:bg-accent-hover"
+            onClick={openAssistant}
+            title="Chat with us"
+            type="button"
+          >
+            <BotIcon size={28} />
+            <span aria-hidden="true" className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-background bg-tertiary" />
+          </button>
+        </div>
       )}
 
       {open && (
@@ -1774,9 +1808,12 @@ function AssistantWidget() {
           role="dialog"
         >
           <header className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
-            <div>
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-white"><BotIcon size={22} /></span>
+              <div>
               <p className="text-[16px] font-bold text-white">Ask FPCA</p>
               <p className="text-[12px] text-muted">AI assistant · answers about this website</p>
+              </div>
             </div>
             <button aria-label="Close the assistant" className="rounded p-2 text-on-surface-variant transition-colors hover:bg-white/5 hover:text-white" onClick={() => setOpen(false)} type="button">
               <CloseIcon size={18} />
