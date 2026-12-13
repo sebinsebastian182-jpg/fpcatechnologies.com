@@ -101,6 +101,32 @@ export const dockingServiceSchema = {
   },
 };
 
+export const partySpectaclesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  '@id': `${siteUrl}/party-spectacles#product`,
+  name: 'Custom name party spectacles',
+  description:
+    'Party spectacles with the customer\'s names or message standing on top of the frame, 3D printed in PETG by FPCA Technologies in Kochi. Adult size, 140 mm wide frame, folding arms on printed bolt hinges. A party prop with no lenses.',
+  image: [`${siteUrl}/shop/party-spectacles-names.webp`, `${siteUrl}/shop/party-spectacles-kochi.webp`],
+  brand: { '@type': 'Brand', name: 'FPCA Technologies' },
+  manufacturer: { '@id': `${siteUrl}/#organization` },
+  material: 'PETG',
+  offers: [
+    { name: '1 pair', price: 300 },
+    { name: 'Pack of 5 pairs, same design', price: 1000 },
+    { name: 'Pack of 10 pairs, same design', price: 1700 },
+  ].map((offer) => ({
+    '@type': 'Offer',
+    name: offer.name,
+    price: offer.price,
+    priceCurrency: 'INR',
+    availability: 'https://schema.org/MadeToOrder',
+    url: `${siteUrl}/party-spectacles#order`,
+    seller: { '@id': `${siteUrl}/#organization` },
+  })),
+};
+
 export const jobPostingSchema = {
   '@context': 'https://schema.org',
   '@type': 'JobPosting',
@@ -295,6 +321,14 @@ export const pages = [
     description:
       'FPCA Technologies designs and develops custom drone docking stations and docking-system integrations for customer aircraft, missions and operating environments.',
     schemas: [organizationSchema, dockingServiceSchema],
+  },
+  {
+    path: '/party-spectacles',
+    title: 'Custom Name Party Spectacles, 3D Printed in Kochi | FPCA Technologies',
+    description:
+      'Party spectacles with your names or message on top, 3D printed by FPCA Technologies in Kochi. ₹300 a pair, ₹1,000 for 5, ₹1,700 for 10, plus shipping.',
+    image: `${siteUrl}/shop/og.jpg`,
+    schemas: [organizationSchema, partySpectaclesSchema],
   },
   {
     path: '/career',

@@ -24,6 +24,7 @@ const logoSrc = '/fpca-logo.png';
 const applicationFormUrl = '/career/apply';
 const linkedInUrl = 'https://www.linkedin.com/company/flying-power-cables-applications/';
 const dockingServicePath = '/drone-docking-systems';
+const spectaclesPath = '/party-spectacles';
 const dockingVideoSrc = '/drone-docking-port.mp4';
 // Same animation at 720p (about 0.7 MB instead of 6.5 MB) so it starts quickly on phones.
 const dockingVideoSrcSmall = '/drone-docking-port-720p.mp4';
@@ -72,6 +73,7 @@ const navLinks = [
   { label: 'Solution', href: '/#solution', key: 'solution' },
   { label: 'Docking Systems', href: dockingServicePath, key: 'docking' },
   { label: 'Applications', href: '/#applications', key: 'applications' },
+  { label: 'Shop', href: spectaclesPath, key: 'shop' },
   { label: 'Blog', href: blogPath, key: 'blog' },
   { label: 'Careers', href: '/career', key: 'careers' },
 ];
@@ -263,6 +265,7 @@ function SiteFooter({ tagline = 'Developing autonomous connector delivery for gr
     { label: 'Benefits', href: '/#benefits' },
     { label: 'Applications', href: '/#applications' },
     { label: 'Drone Docking Systems', href: dockingServicePath },
+    { label: 'Party Spectacles', href: spectaclesPath },
     { label: 'Blog', href: blogPath },
     { label: 'Careers', href: '/career' },
   ];
@@ -731,6 +734,345 @@ function DroneDockingSystemsPage() {
         ]}
         showContact={false}
         tagline="Custom drone docking system development and autonomous connector delivery engineering from Kochi, Kerala."
+      />
+    </>
+  );
+}
+
+/* ---------- Party spectacles shop page ---------- */
+
+// Keep in step with SPECTACLE_OPTIONS in api/spectacles-order.js. Prices in rupees, before shipping.
+const spectacleOptions = [
+  { value: 'single', title: '1 pair', pairs: 1, price: 300, note: 'Your own text' },
+  { value: 'pack5', title: 'Pack of 5', pairs: 5, price: 1000, note: '₹200 a pair · same design' },
+  { value: 'pack10', title: 'Pack of 10', pairs: 10, price: 1700, note: '₹170 a pair · same design' },
+];
+
+const spectacleOccasions = ['Wedding', 'Engagement', 'Birthday', 'Anniversary', 'Party or event', 'Corporate event', 'Festival', 'Other'];
+
+const formatRupees = (amount) => `₹${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+
+const initialSpectaclesOrder = {
+  text: '',
+  occasion: '',
+  colour: '',
+  option: 'single',
+  sets: '1',
+  neededBy: '',
+  name: '',
+  phone: '',
+  email: '',
+  address: '',
+  notes: '',
+  website: '',
+};
+
+const orderLabelClass = 'flex flex-col gap-2 text-[13px] font-semibold text-[#C9D0DC]';
+const orderHintClass = 'text-[13px] font-normal leading-relaxed text-muted';
+
+function SpectaclesOrderForm() {
+  const [form, setForm] = useState(initialSpectaclesOrder);
+  const [status, setStatus] = useState('idle');
+  const [message, setMessage] = useState('');
+  const [submissionStartedAt, setSubmissionStartedAt] = useState(() => Date.now());
+
+  const selected = spectacleOptions.find((option) => option.value === form.option) || spectacleOptions[0];
+  const sets = Math.min(20, Math.max(1, Number.parseInt(form.sets, 10) || 1));
+  const pairs = selected.pairs * sets;
+  const subtotal = selected.price * sets;
+
+  const setField = (field, value) => {
+    setForm((current) => ({ ...current, [field]: value }));
+    if (status !== 'idle') {
+      setStatus('idle');
+      setMessage('');
+    }
+  };
+  const updateField = (field) => (event) => setField(field, event.target.value);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (status === 'submitting') return;
+
+    setStatus('submitting');
+    setMessage('');
+
+    try {
+      const response = await fetch('/api/spectacles-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, sets, submissionStartedAt }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.error || 'Your order could not be sent. Please try again.');
+      }
+
+      setForm(initialSpectaclesOrder);
+      setSubmissionStartedAt(Date.now());
+      setStatus('success');
+      setMessage(`Thank you. Your order request has been sent (reference ${payload.reference}). We will contact you to confirm the design, the total with shipping, and payment by UPI or bank transfer.`);
+      trackEvent('spectacles_order_sent');
+    } catch (error) {
+      trackEvent('spectacles_order_failed');
+      setStatus('error');
+      setMessage(error.message || 'Your order could not be sent. Please try again.');
+    }
+  };
+
+  // Same protections as the docking enquiry form: method="post" keeps details out of the web address
+  // if scripts have not loaded, and data-clarity-mask keeps what visitors type out of session recordings.
+  return (
+    <form className="card flex w-full flex-col gap-6 p-6 md:p-9" data-clarity-mask="True" data-form="spectacles_order" method="post" onSubmit={handleSubmit}>
+      <h3 className="text-2xl font-bold">Order your spectacles</h3>
+
+      <label className={orderLabelClass} htmlFor="spectacles-text">
+        What should we write on top?
+        <textarea className="field-input min-h-20 resize-y" id="spectacles-text" maxLength="300" name="text" onChange={updateField('text')} placeholder="ANU ♥ DEV" required rows="2" value={form.text} />
+        <span className={orderHintClass}>Names, a short message, a city: anything you like. Write “heart” where you want a ♥. For single pairs with different text, put each on its own line.</span>
+      </label>
+
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-1 text-[13px] font-semibold text-[#C9D0DC]">How many?</legend>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {spectacleOptions.map((option) => (
+            <label
+              className={`flex cursor-pointer flex-col gap-1 rounded-lg border p-4 transition-colors ${form.option === option.value ? 'border-accent bg-accent/10' : 'border-white/10 hover:border-white/30'}`}
+              key={option.value}
+            >
+              <span className="flex items-center gap-2 text-[15px] font-semibold text-on-surface">
+                <input checked={form.option === option.value} className="accent-[#3B6CFF]" name="option" onChange={() => setField('option', option.value)} type="radio" value={option.value} />
+                {option.title}
+              </span>
+              <span className="font-headline text-2xl text-white">{formatRupees(option.price)}</span>
+              <span className="text-[13px] text-muted">{option.note}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label className={orderLabelClass} htmlFor="spectacles-sets">
+          {selected.pairs === 1 ? 'Number of pairs' : 'Number of packs'}
+          <input className="field-input" id="spectacles-sets" inputMode="numeric" max="20" min="1" name="sets" onChange={updateField('sets')} required type="number" value={form.sets} />
+        </label>
+        <label className={orderLabelClass} htmlFor="spectacles-occasion">
+          Occasion (optional)
+          <select className="field-input" id="spectacles-occasion" name="occasion" onChange={updateField('occasion')} value={form.occasion}>
+            <option value="">Choose…</option>
+            {spectacleOccasions.map((occasion) => <option key={occasion} value={occasion}>{occasion}</option>)}
+          </select>
+        </label>
+        <label className={orderLabelClass} htmlFor="spectacles-colour">
+          Colour you would like (optional)
+          <input className="field-input" id="spectacles-colour" maxLength="120" name="colour" onChange={updateField('colour')} placeholder="Gold, white, red…" type="text" value={form.colour} />
+          <span className={orderHintClass}>We will confirm the colours we have.</span>
+        </label>
+        <label className={orderLabelClass} htmlFor="spectacles-needed-by">
+          Needed by (optional)
+          <input className="field-input" id="spectacles-needed-by" name="neededBy" onChange={updateField('neededBy')} type="date" value={form.neededBy} />
+        </label>
+      </div>
+
+      <div className="rounded-lg border border-white/10 bg-background/60 p-4" aria-live="polite">
+        <p className="text-[15px] text-on-surface">
+          {pairs} {pairs === 1 ? 'pair' : 'pairs'}: <span className="font-semibold text-white">{formatRupees(subtotal)}</span> + shipping
+        </p>
+        <p className="mt-1 text-[13px] leading-relaxed text-muted">Nothing is paid on this website. We confirm the design and the shipping cost with you first; then you pay by UPI or bank transfer.</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label className={orderLabelClass} htmlFor="spectacles-name">
+          Name
+          <input autoComplete="name" className="field-input" id="spectacles-name" maxLength="120" name="name" onChange={updateField('name')} required type="text" value={form.name} />
+        </label>
+        <label className={orderLabelClass} htmlFor="spectacles-phone">
+          Phone number
+          <input autoComplete="tel" className="field-input" id="spectacles-phone" inputMode="tel" maxLength="25" name="phone" onChange={updateField('phone')} required type="tel" value={form.phone} />
+        </label>
+        <label className={`${orderLabelClass} sm:col-span-2`} htmlFor="spectacles-email">
+          Email
+          <input autoComplete="email" className="field-input" id="spectacles-email" maxLength="254" name="email" onChange={updateField('email')} required type="email" value={form.email} />
+        </label>
+        <label className={`${orderLabelClass} sm:col-span-2`} htmlFor="spectacles-address">
+          Delivery address with PIN code
+          <textarea autoComplete="street-address" className="field-input min-h-24 resize-y" id="spectacles-address" maxLength="1000" name="address" onChange={updateField('address')} required rows="3" value={form.address} />
+        </label>
+        <label className={`${orderLabelClass} sm:col-span-2`} htmlFor="spectacles-notes">
+          Anything else? (optional)
+          <textarea className="field-input min-h-20 resize-y" id="spectacles-notes" maxLength="1500" name="notes" onChange={updateField('notes')} rows="2" value={form.notes} />
+        </label>
+      </div>
+
+      <label className="absolute -left-[10000px]" aria-hidden="true">
+        Website
+        <input autoComplete="off" name="website" onChange={updateField('website')} tabIndex="-1" type="text" value={form.website} />
+      </label>
+      <div className="flex flex-wrap items-center gap-4">
+        <button className="btn btn-primary w-full sm:w-auto disabled:cursor-wait disabled:opacity-70" disabled={status === 'submitting'} type="submit">
+          {status === 'submitting' ? 'Sending…' : 'Send Order Request'}
+          {status !== 'submitting' && <ArrowRight size={16} />}
+        </button>
+      </div>
+      {message && (
+        <p className={`text-sm leading-relaxed ${status === 'success' ? 'text-tertiary' : 'text-error'}`} role={status === 'error' ? 'alert' : 'status'}>
+          {message}
+        </p>
+      )}
+    </form>
+  );
+}
+
+function PartySpectaclesPage() {
+  const pageTitle = 'Custom Name Party Spectacles, 3D Printed in Kochi | FPCA Technologies';
+  const pageDescription = 'Party spectacles with your names or message on top, 3D printed by FPCA Technologies in Kochi. ₹300 a pair, ₹1,000 for 5, ₹1,700 for 10, plus shipping.';
+  const canonicalUrl = `https://www.fpcatechnologies.com${spectaclesPath}`;
+
+  usePageMetadata({ title: pageTitle, description: pageDescription, canonical: canonicalUrl });
+
+  const steps = [
+    { title: 'Tell us the text', copy: 'Fill in the order form with the names or message you want on top, how many you need and where to send them.' },
+    { title: 'We confirm with you', copy: 'We call or email to confirm the design, the colour and the total with shipping. You pay by UPI or bank transfer.' },
+    { title: 'We print and ship', copy: 'Your spectacles are 3D printed in our Kochi workshop and sent to your address.' },
+  ];
+
+  const details = [
+    'Adult size: the frame is 140 mm wide',
+    '3D printed in PETG, a tough, light plastic',
+    'The arms fold on printed bolt hinges you can tighten with a coin',
+    'Names, messages, a heart: you choose the text on top',
+    'A party prop with no lenses: not for eye or sun protection',
+  ];
+
+  const occasions = ['Weddings and engagements', 'Birthdays and anniversaries', 'Parties and events', 'Corporate events and festivals'];
+
+  return (
+    <>
+      <TopNav activePage="shop" ctaHref="#order" ctaLabel="Order Now" />
+
+      <main className="pt-[72px]">
+        <section className="relative overflow-hidden px-5 pb-20 pt-16 sm:px-8 md:pt-24" style={{ background: 'radial-gradient(1000px 480px at 80% -10%, rgba(217,168,56,.12), transparent 60%), radial-gradient(900px 500px at 10% 20%, rgba(59,108,255,.14), transparent 60%)' }}>
+          <div className="mx-auto flex max-w-content flex-wrap items-center gap-12">
+            <div className="flex min-w-0 flex-1 basis-[440px] flex-col gap-6">
+              <Eyebrow tone="tertiary">Custom 3D-printed party spectacles</Eyebrow>
+              <h1 className="font-headline text-5xl leading-[1.04] sm:text-6xl md:text-7xl">Your names on top</h1>
+              <p className="max-w-[50ch] text-lg leading-relaxed text-on-surface-variant md:text-xl">
+                Tell us what to write and we make it: party spectacles with your names or message standing on the frame, 3D printed in Kochi.
+              </p>
+              <p className="text-lg text-on-surface">
+                <span className="font-headline text-3xl text-white">{formatRupees(300)}</span> a pair + shipping
+              </p>
+              <div className="flex flex-wrap gap-3.5">
+                <a className="btn btn-primary" href="#order">
+                  Order Now
+                  <ArrowDown size={16} />
+                </a>
+                <a className="btn btn-ghost" href="#pricing">See Pack Prices</a>
+              </div>
+            </div>
+            <figure className="min-w-0 flex-1 basis-[480px]">
+              <img
+                alt="Gold party spectacles with the names ANU and DEV and a heart standing on top of the frame"
+                className="block h-auto w-full rounded-xl border border-white/10"
+                fetchpriority="high"
+                height="768"
+                src="/shop/party-spectacles-names.webp"
+                width="1200"
+              />
+              <figcaption className="mt-3 text-[13px] text-muted">Sample design. Picture shows the 3D model; your text and colour will differ.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="border-t border-white/[0.06] bg-surface-container-low px-5 py-20 sm:px-8 md:py-24" id="pricing">
+          <div className="mx-auto max-w-content">
+            <div className="mb-10 flex max-w-3xl flex-col gap-4">
+              <Eyebrow>Prices</Eyebrow>
+              <h2 className="font-headline text-4xl leading-[1.08] md:text-5xl">One pair or a whole party</h2>
+              <p className="text-lg leading-relaxed text-on-surface-variant">Shipping is added to every order and confirmed with you before you pay. A pack is one design printed 5 or 10 times.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {spectacleOptions.map((option) => (
+                <article className={`card flex flex-col gap-3 p-7 md:p-8 ${option.value === 'pack10' ? 'border-accent/50' : ''}`} key={option.value}>
+                  <h3 className="text-xl font-bold">{option.title}</h3>
+                  <p className="font-headline text-5xl leading-none text-white">{formatRupees(option.price)}</p>
+                  <p className="text-[15px] text-on-surface-variant">{option.note}</p>
+                  <p className="text-[13px] text-muted">+ shipping</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-white/[0.06] px-5 py-20 sm:px-8 md:py-24">
+          <div className="mx-auto flex max-w-content flex-col gap-12">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <Eyebrow tone="tertiary">How it works</Eyebrow>
+              <h2 className="font-headline text-4xl leading-[1.08] md:text-5xl">From your text to your door</h2>
+            </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {steps.map(({ title, copy }, index) => (
+                <div className="card relative flex flex-col gap-4 p-8" key={title}>
+                  <span className="absolute right-6 top-4 font-headline text-6xl text-white/[0.06]">{String(index + 1).padStart(2, '0')}</span>
+                  <h3 className="text-[22px] font-bold">{title}</h3>
+                  <p className="text-[15px] leading-relaxed text-on-surface-variant">{copy}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-white/[0.06] bg-surface-container-low px-5 py-20 sm:px-8 md:py-24">
+          <div className="mx-auto flex max-w-content flex-wrap items-center gap-12">
+            <figure className="min-w-0 flex-1 basis-[460px]">
+              <img
+                alt="Gold party spectacles reading I, a heart and KOCHI on top of the frame"
+                className="block h-auto w-full rounded-xl border border-white/10"
+                height="768"
+                loading="lazy"
+                src="/shop/party-spectacles-kochi.webp"
+                width="1200"
+              />
+            </figure>
+            <div className="flex min-w-0 flex-1 basis-[420px] flex-col gap-5">
+              <Eyebrow>Details</Eyebrow>
+              <h2 className="font-headline text-4xl leading-[1.08] md:text-5xl">Made to be worn all night</h2>
+              <ul className="flex flex-col gap-3.5">
+                {details.map((item) => (
+                  <li className="flex items-start gap-3 text-base leading-relaxed text-[#C9D0DC]" key={item}>
+                    <CheckIcon className="mt-0.5 shrink-0 text-tertiary" size={20} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="pt-2 text-[15px] leading-relaxed text-on-surface-variant">Popular for: {occasions.join(' · ')}.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-white/[0.06] px-5 py-20 sm:px-8 md:py-28" id="order">
+          <div className="mx-auto flex max-w-content flex-wrap items-start gap-14">
+            <div className="flex min-w-0 flex-1 basis-[360px] flex-col gap-5">
+              <Eyebrow tone="tertiary">Order</Eyebrow>
+              <h2 className="font-headline text-4xl leading-[1.06] md:text-[52px]">Tell us what to make</h2>
+              <p className="text-lg leading-relaxed text-on-surface-variant">Send your order request and we will get back to you to confirm everything before we print.</p>
+              <DirectContact />
+            </div>
+            <div className="min-w-0 flex-1 basis-[560px]">
+              <SpectaclesOrderForm />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter
+        links={[
+          { label: 'Home', href: '/' },
+          { label: 'Party Spectacles', href: spectaclesPath },
+          { label: 'Docking Systems', href: dockingServicePath },
+          { label: 'Careers', href: '/career' },
+        ]}
+        tagline="Custom 3D-printed party spectacles and engineering from Kochi, Kerala."
       />
     </>
   );
@@ -1284,6 +1626,10 @@ function App({ path }) {
 
   if (isDockingServicePage) {
     return <DroneDockingSystemsPage />;
+  }
+
+  if (currentPath === spectaclesPath) {
+    return <PartySpectaclesPage />;
   }
 
   if (currentPath === blogPath) {
