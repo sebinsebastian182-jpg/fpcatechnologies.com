@@ -748,6 +748,12 @@ const spectacleOptions = [
   { value: 'pack10', title: 'Pack of 10', pairs: 10, price: 1700, note: '₹170 a pair · same design' },
 ];
 
+const spectacleDesigns = [
+  { src: '/shop/party-spectacles-xmas.webp', title: 'Merry Xmas', caption: 'With a Christmas tree on top. Shown in red.', alt: 'Red party spectacles reading MERRY XMAS with a small Christmas tree on top of the frame' },
+  { src: '/shop/party-spectacles-newyear.webp', title: 'Happy 2027', caption: 'For the New Year party. Shown in silver.', alt: 'Silver party spectacles reading HAPPY 2027 on top of the frame' },
+  { src: '/shop/party-spectacles-bday.webp', title: 'Happy Bday', caption: 'Or the birthday person’s name. Shown in gold.', alt: 'Gold party spectacles reading HAPPY BDAY on top of the frame' },
+];
+
 const spectacleOccasions = ['Wedding', 'Engagement', 'Birthday', 'Anniversary', 'Party or event', 'Corporate event', 'Festival', 'Other'];
 
 const formatRupees = (amount) => `₹${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
@@ -989,7 +995,7 @@ function PartySpectaclesPage() {
             <div className="mb-10 flex max-w-3xl flex-col gap-4">
               <Eyebrow>Prices</Eyebrow>
               <h2 className="font-headline text-4xl leading-[1.08] md:text-5xl">One pair or a whole party</h2>
-              <p className="text-lg leading-relaxed text-on-surface-variant">Shipping is added to every order and confirmed with you before you pay. A pack is one design printed 5 or 10 times.</p>
+              <p className="text-lg leading-relaxed text-on-surface-variant">Shipping is added to every order and confirmed with you before you pay. A pack is one design printed 5 or 10 times. Colours depend on what we have in stock.</p>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {spectacleOptions.map((option) => (
@@ -1004,7 +1010,28 @@ function PartySpectaclesPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] px-5 py-20 sm:px-8 md:py-24">
+        <section className="border-t border-white/[0.06] px-5 py-20 sm:px-8 md:py-24" id="designs">
+          <div className="mx-auto flex max-w-content flex-col gap-10">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <Eyebrow tone="tertiary">Designs</Eyebrow>
+              <h2 className="font-headline text-4xl leading-[1.08] md:text-5xl">For every celebration</h2>
+              <p className="text-lg leading-relaxed text-on-surface-variant">Christmas, New Year, birthdays, weddings or your own idea. These are a few examples; write any text you like in the order form.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {spectacleDesigns.map((design) => (
+                <figure className="card overflow-hidden" key={design.src}>
+                  <img alt={design.alt} className="block h-auto w-full" height="576" loading="lazy" src={design.src} width="900" />
+                  <figcaption className="flex flex-col gap-1 p-5">
+                    <span className="text-lg font-bold text-white">{design.title}</span>
+                    <span className="text-[14px] text-muted">{design.caption}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-white/[0.06] bg-surface-container-low px-5 py-20 sm:px-8 md:py-24">
           <div className="mx-auto flex max-w-content flex-col gap-12">
             <div className="flex max-w-3xl flex-col gap-4">
               <Eyebrow tone="tertiary">How it works</Eyebrow>
@@ -1022,7 +1049,7 @@ function PartySpectaclesPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] bg-surface-container-low px-5 py-20 sm:px-8 md:py-24">
+        <section className="border-t border-white/[0.06] px-5 py-20 sm:px-8 md:py-24">
           <div className="mx-auto flex max-w-content flex-wrap items-center gap-12">
             <figure className="min-w-0 flex-1 basis-[460px]">
               <img
@@ -1050,7 +1077,7 @@ function PartySpectaclesPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] px-5 py-20 sm:px-8 md:py-28" id="order">
+        <section className="border-t border-white/[0.06] bg-surface-container-low px-5 py-20 sm:px-8 md:py-28" id="order">
           <div className="mx-auto flex max-w-content flex-wrap items-start gap-14">
             <div className="flex min-w-0 flex-1 basis-[360px] flex-col gap-5">
               <Eyebrow tone="tertiary">Order</Eyebrow>

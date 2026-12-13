@@ -108,7 +108,12 @@ export const partySpectaclesSchema = {
   name: 'Custom name party spectacles',
   description:
     'Party spectacles with the customer\'s names or message standing on top of the frame, 3D printed in PETG by FPCA Technologies in Kochi. Adult size, 140 mm wide frame, folding arms on printed bolt hinges. A party prop with no lenses.',
-  image: [`${siteUrl}/shop/party-spectacles-names.webp`, `${siteUrl}/shop/party-spectacles-kochi.webp`],
+  image: [
+    `${siteUrl}/shop/party-spectacles-names.webp`,
+    `${siteUrl}/shop/party-spectacles-xmas.webp`,
+    `${siteUrl}/shop/party-spectacles-newyear.webp`,
+    `${siteUrl}/shop/party-spectacles-kochi.webp`,
+  ],
   brand: { '@type': 'Brand', name: 'FPCA Technologies' },
   manufacturer: { '@id': `${siteUrl}/#organization` },
   material: 'PETG',
