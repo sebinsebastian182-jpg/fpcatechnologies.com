@@ -92,7 +92,7 @@ Yes. We design, build, test and deploy custom drone docking ports for customer a
 Email admin@fpcatechnologies.com or call +91 80864 30571. For drone docking projects you can also use the enquiry form on this page. Tell us your machine or drone type, the site, and your timeline, and we will reply with next steps.
 
 ### Where are you based?
-Our office is at the Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.
+Our office is at the Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India. We are incubated at Maker Village, in Kerala Startup Mission's integrated startup complex at KINFRA Hi-Tech Park.
 
 ## Join the Sustainable Revolution
 Be at the forefront of the kinetic blueprint for a fossil-free industrial future.
@@ -158,7 +158,7 @@ Open now: UAV Robotics Software Intern — 3 months · On-site · KTIZ, Kochi.
 FPCA is developing an autonomous system in which a drone transports an electrical connector to an elevated grid-connected docking port. After docking, the drone powers down while the machine receives electricity through the tether.
 
 - Grid power in motion — Our autonomous tethered drone enables heavy machines to draw power directly from the electrical grid, reducing battery dependence and downtime.
-- Real product engineering — From our office at the Technology Innovation Zone, KINFRA Hi-Tech Park, Kochi, we work across UAVs, robotics, embedded systems, and autonomous navigation.
+- Real product engineering — Incubated at Maker Village and based at the Technology Innovation Zone, KINFRA Hi-Tech Park, Kochi, we work across UAVs, robotics, embedded systems, and autonomous navigation.
 
 ## Current opening: UAV Robotics Software Intern
 A hands-on internship for makers who want to build autonomous drone systems for real-world industrial electrification.

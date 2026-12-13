@@ -205,7 +205,7 @@ export const faqItems = [
   {
     question: 'Where are you based?',
     answer:
-      'Our office is at the Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India.',
+      'Our office is at the Technology Innovation Zone (KTIZ), KINFRA Hi-Tech Park, Kalamassery, Kochi, Kerala 683503, India. We are incubated at Maker Village, in Kerala Startup Mission\'s integrated startup complex at KINFRA Hi-Tech Park.',
   },
 ];
 

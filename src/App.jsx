@@ -1181,7 +1181,7 @@ function CareersPage() {
               <div className="card flex flex-col gap-4 p-8">
                 <DockIcon className="text-tertiary" size={36} />
                 <h3 className="text-xl font-bold">Real product engineering</h3>
-                <p className="text-[15px] leading-relaxed text-on-surface-variant">From our office at the Technology Innovation Zone, KINFRA Hi-Tech Park, Kochi, we work across UAVs, robotics, embedded systems, and autonomous navigation.</p>
+                <p className="text-[15px] leading-relaxed text-on-surface-variant">Incubated at Maker Village and based at the Technology Innovation Zone, KINFRA Hi-Tech Park, Kochi, we work across UAVs, robotics, embedded systems, and autonomous navigation.</p>
               </div>
             </div>
           </div>
